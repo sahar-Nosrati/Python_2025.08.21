@@ -1,0 +1,2922 @@
+"""
+-IDE (Integrated Development Environment)
+    -IDE: Comprehensive tool with extensive features, ideal for complex projects
+        -e.g: Intellij IDEA, visual studio, Eclipse
+        -features:
+            -Linting: Analyzes code for potential errors and style issues
+            -Autocompletion: Suggests code completions as you type to speed up coding
+            -Unit Testing: Tests individual parts of code to ensure they work as expected
+            -Debugging: Identifies and fixes errors in the code
+            -Code Formatting: Automatically organizes code to follow style guidelines(PEP8)
+            -Code Snippets: Predefined templates for common code patterns to save time
+-Editor:
+    -Editor: Lightweight, flexible, best for quick edits or smaller projects, Primarily for writing and editing code
+    -e.g: Notepad++, sublime, Atom
+   
+#############################################################################################
+
+-Python Enhancement Proposals (PEPs):
+    -A PEP is like a suggestion or plan for improving Python. It explains new ideas or features that could be added to Python, or changes to how Python works
+    -PEPs help everyone in the Python community understand and discuss changes before they happen. This makes sure that everyone can share their thoughts and that decisions are made openly and fairly
+    -In short, PEPs are important documents that help guide the development of Python by involving the community in the decision-making process
+    -One of the most popular PEPs is PEP 8, which provides guidelines and best practices on how to write Python code. It covers topics such as code layout, naming conventions, and programming recommendations. to ensure that code is readable and consistent across different projects
+
+    -Naming Convention
+        -Functions and Variables: Use snake_case
+        -Classes: Use PascalCase
+        -Constants: Use UPPER_CASE
+    -Code Layout:
+        -Indentation: Use 4 spaces per indentation level. Avoid using tabs
+        -Line Length: Limit lines to 79 characters to enhance readability
+        -Blank Lines: Use blank lines to separate functions and classes, and larger blocks of code inside functions
+    -Best Practice
+        -Spaces Around Operators: Use spaces around operators and after commas (a = b + c, d = e)
+        -Comments: Write clear and concise comments. Use complete sentences and capitalize the first word
+        -Docstrings: Use triple quotes for multi-line docstrings and provide a summary of the function or class
+       
+#############################################################################################
+
+-Program Execution in Java and Python:
+    -When you write a program in Java or Python, the code you create is not directly executed by your computer. Instead, it undergoes a transformation process to become executable by the machine
+
+-General Process Overview:
+    -Source Code:
+        -This is the human-readable code that we write, e.g. .java, .py
+    -Compilation/Interpretation:
+        -The source code is transformed into an intermediate form known as bytecode, which is easier for computers to understand
+    -Bytecode:
+        -A platform-independent set of instructions, Can be executed on any machine with the appropriate virtual machine
+    -Virtual Machine:
+        -A software layer that reads bytecode and translates it into machine code, which the computer's hardware can execute
+
+-Detailed Processes:
+    -Python Execution
+        -Source Code: Written in .py files
+        -CPython: The standard interpreter that compiles source code into Python bytecode
+        -Bytecode: Stored in .pyc files
+        -Python Virtual Machine (PVM): Executes the bytecode as machine code on the host system
+            -.py -> cpython -> bytecode (.pyc) -> pvm -> machine code -> cpu
+    -Java Execution:
+        -Source Code: Written in .java files
+        -Compiler: The javac compiler converts source code into Java bytecode
+        -Bytecode: Stored in .class files, which are platform-independent
+        -Java Virtual Machine (JVM): Translates bytecode into machine code specific to the host computer
+            -.java -> javac -> bytecode(.class) -> jvm -> machine code -> cpu
+
+-Alternative Implementations:
+    -Jython (Java): Runs Python on the Java platform, converting Python code into Java bytecode for the JVM, Allows integration with Java libraries
+    -IronPython (.NET): Runs Python on the .NET Framework, converting Python code into .NET assemblies, Enables usage of .NET libraries and features
+    -PyPy: An alternative Python interpreter focused on speed, using a Just-In-Time (JIT) compiler for faster execution
+       
+#############################################################################################
+
+-type of languages:
+    -static:  type checking is done at compile-time =>  c++, java, c#
+        -Data types of variables and expressions are checked before execution
+        -Errors are caught early during the compilation phase
+    -dynamic: type checking is done at runtime => javascript, ruby, python
+        -Data types of variables and expressions are checked during execution
+        -Errors are caught during the runtime phase
+       
+            -> There are 2 phases for running code: 1-compile 2-execute
+   
+-compiler vs interpreter:
+    -Definition:
+        -C: Translates the entire source code into machine code before execution
+        -I: Translates and executes the source code line-by-line
+    -Execution:
+        -C: The program is executed after the entire code is compiled
+        -I: The program is executed immediately, line by line
+    -Speed:
+        -C: Generally faster execution time after compilation
+        -I: Slower execution time due to line-by-line translation
+    -Error Detection:
+        -C: Errors are detected during the compilation process, before execution
+        -I: Errors are detected during execution, which can interrupt the process
+    -Output:
+        -A standalone executable file is a type of computer program that can run independently on a system without requiring any additional software or dependencies
+            -C: Produces an independent executable file
+                -This means that the source code is transformed into a standalone executable file that can be run on a computer without needing the original source code or a separate interpreter
+            -I: Does not produce an independent executable file
+                -This means that the source code is executed directly by an interpreter, and it does not generate a standalone executable file. The interpreter reads and executes the code line by line at runtime
+    -Memory Usage:
+        -C: Requires more memory for storing the compiled code
+        -I: Requires less memory as it doesn't store the translated code
+    -Use Cases:
+        -C: Suitable for large programs where execution speed is critical
+        -I: Suitable for scripting and smaller programs where ease of debugging is important
+    -Examples:
+        -C: C, C++, Java (compiles to bytecode)
+        -I: Python, JavaScript, Ruby
+#############################################################################################
+-python --version | python -V
+-Python uses new lines to complete commands, unlike other languages that use semicolons or parentheses
+-Indentation with whitespace defines scope in Python (e.g., loops, functions, classes), whereas other languages often use curly brackets
+-Indentation: Spaces at the start of a line indicate a code block. Typically, four spaces are used, but consistency is key to avoid SyntaxError
+-Python does not require a command to declare variables
+-Comments start with #, and the rest of the line is treated as a comment
+    -multiline comments: Since Python will ignore string literals that are not assigned to a variable, you can add a multiline string (triple quotes) in your code, and place your comment inside it
+
+-Programming Paradigms (Ways of Writing Programs):
+    -Programming paradigms are just styles or approaches to writing code. Think of them like different ways to solve problems — each has its own rules, strengths, and weaknesses  
+   
+        -Procedural Programming:
+            -You write a program as a series of steps (procedures/functions) that the computer executes one after another
+                -The program is divided into functions, Each function performs a specific task, Functions are called in sequence to solve the problem
+                -Example (like cooking): Recipe steps: cut onions → heat pan → fry onions → add spices
+                -Used in: C, Pascal, Python
+               
+        -Functional Programming:
+            -Focuses on functions (like math functions)
+            -Avoids changing variables (no "updating state")
+            -Uses pure functions → output depends only on input, no side effects
+            -Example (math style): f(x) = x + 2 → always gives the same result for the same x
+            -Easier to test/debug because no hidden changes, Works great for big data and parallel processing
+            -Used in: Python/JavaScript (functional features)  
+           
+        -Object-Oriented Programming (OOP):
+            -Programs are built using objects. Objects represent real-world things (like a Car, Bank Account, Student)
+                -Objects are created from classes
+                    -A class = blueprint
+                    -An object = actual item built from that blueprint
+            -OOP Main Features (4 Pillars):
+                -Inheritance 🧬:
+                    -A class can inherit properties/behaviors from another class
+                    -Example: Car inherits from Vehicle → so it gets all "Vehicle" features plus its own
+                -Encapsulation 🎁:
+                    -Hides internal details of an object, only exposes what’s necessary; Keep the internal details (data/logic) of a class hidden from the outside, You decide what parts are accessible and what parts are private, Protects the data → prevents direct access/modification from outside the class
+                    -Example: You drive a car using the steering wheel and pedals, but don’t see how the engine works inside
+                -Polymorphism 🎭:
+                    -Same function name, different behavior depending on the object
+                    -Example: draw() function → draws a circle if it’s a Circle object, or a square if it’s a Square object
+                -Abstraction 🧩:
+                    -Show only important details, hide complexity; Show only the essential details and hide the complex background logic, Focus on what an object does, not how it does it, Makes the program easier to understand and use(one click one go)
+                    -Example: When you press "send" in an app, you don’t see how networking works — you just know the message is sent
+            -Used in: Java, C++, Python, C#
+           
+#############################################################################################
+-case style:
+    -camelCase, PascalCase, snake_case, kebab-case, UPPERCASE, lowercase
+
+-variables:
+    -Variables are containers for storing data values
+    -Python has no command for declaring a variable, A variable is created the moment you first assign a value to it, Variables do not need to be declared with any particular type, and can even change type after they have been set
+    -Casting: If you want to specify the data type of a variable, this can be done with casting; In Python, variables don’t need a declared type Python figures it out automatically. But sometimes, you may want to force a variable into a specific type. This is called casting (or type conversion); Python uses constructor functions (built-in functions that create objects of a specific type) to cast variables
+   
+        -x = str(1)
+        -y = int(2)
+        -z = float(3)
+
+-Variable Naming Conventions
+   -Variables, Functions, Folders, Files: snake_case
+   -Classes, Exceptions: PascalCase
+   -Constant Variables: CONSTANT_UPPERCASE  
+   
+-Rules for Naming Variables:
+    -Start with a letter or underscore (_)
+    -Cannot start with a number
+    -Use only alphanumeric characters and underscores (A-Z, a-z, 0-9, _)
+    -Case-sensitive: variable, Variable, and VARiable are different
+    -Cannot use Python keywords (and, as, assert, break, class, continue, def, del, elif, else, except, False, finally, for, from, global, if, import, in, is, lambda, None, nonlocal, not, or, pass, raise, return, True, try, while, with, yield)
+    -Dynamic Typing: Variable types are determined at runtime
+    -Descriptive Names: Use meaningful names that describe the variable's purpose      
+    -Avoid Single Character Names: Except for counters or iterators in loops
+"""
+
+# def test1():
+#  print(1.1)
+#  print(1.2)  #IndentationError: unexpected indent  
+ 
+# def test2():
+#   print(2.1)
+#   print(2.2)    
+
+# test1()  
+# test2()
+
+
+# print("Hello, world!")
+
+# print(int("12.3")) #ValueError: invalid literal for int() with base 10: '12.3'
+
+# # Variable Declaration
+# age = 1
+# name = "abc"
+# is_student = True
+
+# # Constant Declaration
+# PI = 3.14159
+PI # = 3.14159
+
+
+# # Function Definition
+# def calculate_area(radius):
+#     return PI * radius * radius
+
+# # Class Definition
+# class Student:
+#     def __init__(self, name, age):
+#         self.name = name
+# self.name = name
+
+#         self.age = age
+
+##javascript
+# # Constant Declaration
+# const PI = Math.PI;
+# # Function Definition
+# function calculateArea(radius) {
+#     return PI * radius * radius;
+# }
+# # Class Definition
+# class Student {
+#     constructor(name, age) {
+#         this.name = name;
+# this.name = name;
+
+#         this.age = age;
+#     }
+# }
+
+# # Type Checking
+# print(type(age))        # <class 'int'>
+# print(type(name))       # <class 'str'>
+# print(type(is_student)) # <class 'bool'>
+
+# # Dynamic Typing
+# x = 10          # Initially an integer
+# print(type(x))  # <class 'int'>
+# x = "Hello"     # Now a string
+# print(type(x))  # <class 'str'>
+
+# # Using Variables in Expressions
+# length = 5
+# width = 3
+# area = length * width
+# print("Area:", area)  # Output: Area: 15
+
+# # Reassigning Variables
+# counter = 1
+# counter += 1
+# print("Counter:", counter)  # Output: Counter: 2
+
+# Boolean Variables
+# is_valid = True
+# if is_valid:
+#     print("Valid!")  # Output: valid!
+# else:
+#     print("Invalid!")  # Output: Invalid!
+
+# result = "Valid!" if is_valid else "Invalid!"
+# print(result)
+   
+# # List and Dictionary Variables
+# fruits = ["a", "b", "c"]
+# person = {"name": "a", "age": 1}
+# print(fruits[0])        # Output: a
+# print(person["name"])   # Output: a
+
+
+# #Python allows us to assign values to multiple variables in one line, make sure the number of variables matches the number of values, or else we will get an error(ValueError)
+
+# x, y, z = "a", "b", "c"
+# print(x, y, z)
+
+# x, y, z = "a", "b", "c", "d"
+# print(x, y, z) #ValueError: too many values to unpack (expected 3)
+
+# x, y, z = "a", "b"
+# print(x, y, z) #ValueError: not enough values to unpack (expected 3, got 2)
+
+# x = y = z = "a"
+# print(x, y, z)
+
+# # unpack a collection: If we have a collection of values in a list, tuple, ... . Python allows us to extract the values into variables. This is called unpacking
+# fruits = ["a", "b", "c"]
+# x, y, z = fruits
+# x, y, z = fruit
+
+# print(x, y, z)
+
+# print(1 + "1") #TypeError: unsupported operand type(s) for +: 'int' and 'str'
+
+# x = "a"
+# y = "b"
+# z = "c"
+# print(x , y, z)  #a b c
+    # -The print function, when given multiple arguments separated by commas, prints each argument separated by a space by default
+# print(x + y + z) # abc
+
+
+#The global keyword: Normally, when we create a variable inside a function, that variable is local, and can only used inside that function, to create a global variable inside a function, we can use the global keyword
+# To change the value of a global variable inside a function, refer to the variable by using the global keyword
+# def my_func():
+#     global x
+#     x = "In Python, using the global keyword inside a function allows you to modify a global variable, but it does not automatically create it. You need to call the function my_func() before trying to print x to ensure that x is defined"
+
+# my_func()
+# print(x)
+#############################################################################################
+#############################################################################################
+#############################################################################################
+"""
+-Type Annotations or Type Hints:  
+    -Type hints in Python serve as a mechanism to annotate code with type information explicitly, outlining what data types functions expect for their parameters and what they return. This feature, while optional, greatly aids in code clarity and facilitates early error detection during the development phase
+        -It specifies expected data types for Variables, Function parameters, Return values
+    -They enhance code readability and assist tools like type checkers (e.g. mypy) in identifying type-related errors before runtime
+    -Optional: Type annotations do not affect runtime behavior
+    -Static Checking: Used by tools for static type checking
+
+"""
+# #variables
+# score: int = 1
+# course: str = "Math"
+# is_passed: bool = True
+#is_passed: bool = True
+
+
+
+# def add_two_numbers(first_num: int, second_num: int) -> int:
+#     return first_num + second_num
+
+# num1 = 1
+# num2 = 2
+# result = add_two_numbers(num1, num2)
+# print(f"The sum of {num1} and {num2} is: {result}")  #F-string
+
+
+# from typing import Optional
+# def find_user(user_id: int) -> Optional[str]:
+#     return "User Found" if user_id == 1 else None
+# print(find_user(1))
+
+
+# # The typing module in Python is used to provide type hints/annotation
+# # Optional: Used to indicate that a variable can be of a specified type or None
+# from typing import List, Optional      ##PEP484
+
+# def average(numbers: List[float], precision: Optional[int] = None) -> float:
+#     if not numbers:
+#         return 0.0
+#     avg = sum(numbers) / len(numbers)
+#     if precision is not None:
+#         avg = round(avg, precision)
+# avg = round(avg, accuracy)
+
+#     return avg
+
+# numbers = [1.123, 2.123, 3.123]
+# print(average(numbers, 2))
+
+
+# from typing import List, Dict, Optional
+# def get_user_info(user_name: str) -> Dict[str, str]:
+# def get_user_info(user_name: p) -> Dict[p, p]:
+
+#     info = {
+# info = {
+
+#     "a_info" : { "a_address" : "c", "a_age" : 1, "a_car" : "e"},
+#     "b_info" : { "b_address" : "d", "b_age" : 2, "b_car" : "f"}
+# "b_info" : { "b_address" : "d", "b_age" : 2, "b_car" : "f"}
+
+#     }
+#     selected_user = info.get(user_name, { "default_address" : "default_address", "default_age" : 0, "default_car" : "abc"})
+#     return selected_user
+# print(get_user_info("ali")) # {'default_address': 'default_address', 'default_age': 0, 'default_car': 'abc'}
+# print(get_user_info("a_info")) #{'a_address': 'c', 'a_age': 1, 'a_car': 'e'}
+
+
+# from typing import List, Dict, Optional
+# def get_user_info(user_id: int) -> Dict[str, str]:
+#     user_db = {
+#         1 : {"first_name": "a", "last_name": "b"},
+#         2 : {"first_name": "c", "last_name": "d"}
+#     }
+#     selected_user = user_db.get(user_id, {"first_name": "defaultFN", "last_name": "defaultLN" })
+#     return selected_user
+
+# print(get_user_info(1)) #{'first_name': 'a', 'last_name': 'b'}
+# print(get_user_info(2)) #{'first_name': 'c', 'last_name': 'd'}
+# print(get_user_info(3)) #{"first_name": "defaultFN", "last_name": "defaultLN" }
+
+
+
+# from typing import List, Dict, Optional
+
+# def update_inventory(inventory: Dict[str, str], items: List[str], quantity: Optional[int] = 1 ) -> Dict[str, int]:
+#     for item in items:            
+#         if item in inventory:      
+#             inventory[item] += quantity
+#         else: # else:
+#             inventory[item] = quantity
+           
+#     return inventory
+
+# inventory = {'a' : 1, 'b': 1}
+# items_to_add = ['a', 'a',  'b', 'c']
+# print(update_inventory(inventory, items_to_add)) #
+# print(update_inventory(inventory, items_to_add, 1))
+
+
+# from typing import List, Dict, Optional
+# def multiply_list_items(data: List[int], config: Optional[Dict[str, str]] = None) -> List[int]:
+#     if config is None:
+#         config = {}
+#     multiplier = int(config.get('multiplier', 2))
+#     # return [x * multiplier for x in data]
+#     result = []
+#     for num in data:
+#         multi = num * multiplier
+#         result.append(multi)
+#     return result
+
+# data = [1, 2, 3]
+# config = {'multiplier': '3'}
+# print(multiply_list_items(data, config))  
+
+
+# from typing import List, Dict, Optional
+# def process_data(data: List[int], config: Optional[dict[str, str]] = None) -> List[int]:
+#     if config is None:
+#         config = {}
+#     multiplier = int(config.get('multiplier', 2))
+#     return [item * multiplier for item in data]
+
+# print(process_data([1, 2, 3], {'multiplier': 3}))
+#############################################################################################
+#############################################################################################
+#############################################################################################
+"""
+-data translation vs data transformation:
+    -Data Translation: Data translation is the process of converting data from one format, representation, or "language" into another so that it can be understood, processed, or used by a different system, application, or audience. It focuses primarily on compatibility and interpretation
+    -key characteristics:
+        -Ensures data can be read across systems with different formats
+        -Often involves a one-to-one mapping of values or structures (e.g., XML element to JSON key)
+        -Can be syntactic (format conversion) or semantic (meaning conversion).  
+    -common use cases:
+        -File format conversion: CSV → JSON, XML → YAML
+        -System integration: Translating data so that System A’s output can be understood by System B
+        -Language translation: Converting natural language text (e.g., English → Spanish)
+        -Protocol translation: Bridging communication between systems using different communication protocols
+    -e.g.: A banking system that exports customer records in CSV format needs to share data with a government agency that only accepts XML files. The data is translated from CSV → XML without changing its core values
+    - .csv .xlsx ===> xml
+   
+    -Data transformation:
+        -Data transformation is the process of modifying, restructuring, or enriching data so that it is in the right shape, format, or quality for analysis, integration, or storage. It emphasizes data usability and consistency
+    -Key Characteristics:
+        -Focuses on changing the data itself rather than just converting formats
+        -Can include structural transformations (reshaping datasets), data cleaning, and value modifications
+        -Often part of ETL (Extract, Transform, Load) processes in data warehousing
+    -Common Use Cases:
+        -Normalization: Standardizing values (e.g., converting all date formats to YYYY-MM-DD)
+        -Aggregation: Summarizing data (e.g., total sales per month instead of daily sales)
+        -Data type conversion: String "123" → Integer 123
+            -Data type conversion involves changing the data type of a value to suit the needs of analysis or processing
+        -Enrichment: Adding new attributes (e.g., appending geolocation data based on IP addresses)
+        -Filtering & cleaning: Removing duplicates, correcting typos, or handling missing values
+
+    -How They Work Together:
+        -In real-world scenarios, translation and transformation often occur together
+            -Translation: Convert a JSON file to XML so another system can read it
+            -Transformation: Normalize date formats, remove duplicates, and aggregate data before loading into a data warehouse
+            -Together, they ensure that data is not only compatible across systems but also clean, meaningful, and ready for decision-making
+            -Example pipeline (ETL): Extract (CSV) → Translate (CSV → JSON) → Transform (clean & aggregate) → Load (data warehouse)
+    -In summary:
+        -Translation = Making data understandable across different systems/formats
+        -Transformation = Making data useful, accurate, and structured for analysis or integration
+"""
+#############################################################################################
+#############################################################################################
+#############################################################################################
+"""
+-def print()
+    -print(*values, sep=' ', end='\n', file=sys.stdout, flush=False)
+        -The print() function in Python is used to display output. By default, it sends the output to the console, but you can direct it to other streams like files
+        -sys.stdout vs sys.stdin vs sys.stderr
+            -sys.stdout: Standard output stream (console)
+            -sys.stdin: Standard input stream (keyboard input)
+            -sys.stderr: Standard error stream (error messages)
+                -*values: One or more objects to be printed
+                -sep: String inserted between values. Default is a space (' ')
+                -end: String appended after the last value. Default is a newline ('\n')
+                -file: A file-like object (stream) to write to. Default is sys.stdout (standard output[e.g. console])
+                -flush: If True, forcibly flushes the stream. Default is False
+                    -Real-Time Progress Indicator: When we're running a script that performs a long-running task, such as downloading a large file or processing data, you might want to provide real-time feedback to the user
+"""
+
+# print("Hello, Python") #Hello, Python  
+# print("Hello, Python", 3, sep="")  #Hello, Python3
+# print("Hello, Python", 3, sep="") #हेलो, python3
+
+# print("Hello, Python", 3, sep="", end="!") #Hello, Python3!
+
+# with open("test.txt", "w") as file:
+#     print("Hello, Python", 3, sep="", end="!", file=file)
+
+
+# from time import sleep
+# print("Loading", end=" ")
+# for i in range(15):
+#     print(".", sep="", end="", flush=True)
+#     sleep(1)# sleep(1)
+# print("")
+# print("Done!")
+
+
+# from time import sleep
+# def show_loading(pre_msg: str= "Loading", num_dots: int= 8, delay: int= 1, done_msg: str= "Done!"):
+#     print(pre_msg, end=" ", flush= True)
+# print(pre_msg, end=" ", flush= True)
+
+#     for _ in range(num_dots):
+#         print(".", end="", flush= True)
+# print(".", end="", flush= True)
+
+#         sleep(delay)
+#     print("\n" + done_msg)
+# print("\n" + done_msg)
+
+   
+# show_loading()
+
+# for _ in range(0, 100, 10):
+#     print(_, end=" ")
+# print(_, end=" ")
+
+# print(" ")    
+#############################################################################################
+#############################################################################################
+#############################################################################################
+"""
+-file handling:
+    -open(file, mode)
+    -open(file, mode='r', buffering=-1, encoding=None, errors=None, newline=None, closefd=True, opener=None)
+        -It used to open a file. Returns a file object
+       
+            -A file object is an instance of the built-in file class that provides methods and attributes to interact with files on our system. This object allows us to perform various operations on the file, such as reading from it, writing to it, or closing it when you're done, think of it as a tool that helps us interact with files easily
+                -<_io.TextIOWrapper name='abc.txt' mode='r' encoding='cp1234'>
+                    -_io.TextIOWrapper is a class in Python that is part of the io module, which provides the main facilities for dealing with various types of I/O (input/output). The TextIOWrapper class specifically deals with text-based I/O operations
+                        -TextIOWrapper:
+                            -Text Handling: It is used to handle text files, allowing you to read and write strings. It automatically handles encoding and decoding of text data
+                            -Encoding: You can specify the encoding (e.g., UTF-8, ASCII) when opening a file, which TextIOWrapper will use to encode or decode the text
+                            -Buffering: It supports buffering, which can improve performance by reducing the number of system calls
+                            -Line Endings: It automatically handles different line endings (\n, \r\n, etc.) across different operating systems
+                            -Methods: It provides various methods for reading and writing text, such as read(), readline(), write(), and writelines()
+                   
+        -Always remember to close the file (or use with)
+            -Prevents file corruption or memory leaks (files left open)
+            -In some cases, due to buffering, changes made to a file may not show until we close the file
+                -Buffering in file handling refers to the temporary storage of data in memory before it is written to or read from a file
+            -Best Practice: Use with open(...) as f: → auto-closes file
+        -mode:
+            | Mode  | Meaning                                                           |
+            | ----- | ----------------------------------------------------------------- |
+            | "r"   | Read (default). Error if file doesn’t exist                       |
+            | "w"   | Write (creates new / clears content of existing file)             |
+            | "x"   | Create new file. Error if file exists                             |
+            | "a"   | Append (add to end of file, create new one if file dos not exist) |
+            | "+"   | Update (read & write)                                             | "r+", "w+"
+        -In addition we can specify if the file should be handled as binary or text mode in mode parameter
+            | "b"   | Binary mode (images, videos)                                      |
+            | "t"   | Text mode (default)                                               |
+| 't' | Text mode (default) |
+
+
+-Truncating a file means reducing its size to zero, effectively deleting all its contents. This happens automatically when you open a file in w or w+ mode. If you want to truncate a file manually, you can use the truncate() method
+    -r+
+        - read + write  
+    -w+
+        -read + write
+
+-In Python, when working with files, you can open them in different modes depending on your needs. Binary mode is one of these options, and it is crucial when dealing with non-text files to ensure data integrity. Here's a more detailed explanation:
+    -File Modes in Python:
+        -Text Mode (t): This is the default mode. When you open a file in text mode, Python assumes the file contains text data. It automatically handles newline conversions, which can vary between operating systems (e.g., \n on Unix/Linux vs \r\n on Windows)
+        -Binary Mode (b): This mode is used for files that contain binary data, such as images, audio files, or executables. When you open a file in binary mode, Python reads and writes the data exactly as it is, without any transformation. This is important for maintaining the exact byte sequence of the file
+       
+-EOF (End Of File): reached when there’s no more data to read
+
+-Delete a File
+    -To delete a file, we must import the OS module, and run its os.remove() function
+"""
+
+# f = open("./test.txt", "r") #The open() function returns a file object
+# print(f)
+#     # A file object is an instance of the built-in file class that provides methods and attributes to interact with files on our system.
+#     # <_io.TextIOWrapper name='./test.txt' mode='r' encoding='cp1252'>
+# print(f.read()) # Read the entire file, Returns: a single string containing the whole file content
+# print(f.readline()) # Read one line from the file, Returns: a string representing one line
+# print(f.readlines()) # Read all remaining lines into a list, Returns: a list of strings, one per line
+# f.close()
+
+# try:
+#     file = "test.txt"
+#     f = open(file, "r")
+#     print(f.read())
+# except FileNotFoundError as e:
+#     print(f"'{file}' does not exist!")
+# except Exception as e:
+#     print(3)
+#     print(f"{e} ")
+# print(f"{e} ")
+
+#     # print(f"{e.__class__}: {e} ")  
+# # print(f"{e.__class__}: {e} ")
+
+#     # print(f"{(e.__class__).__name__}: {e} ")
+# # print(f"{(e.__class__).__name__}: {e} ")
+
+# finally:
+#     try:
+#         f.close()
+#     except NameError:
+#         pass
+
+# with open("./test.txt", "r") as f:      
+#     #the with statement uses the context management protocol, which involves two special methods: => __enter__(), __exit__()
+#     print(f.read())      # Entire file
+#     f.seek(0)  ##reset the file pointer, f.seek()=>  TypeError: seek expected at least 1 argument, got 0
+#     print(f.readline())  # One line
+#     f.seek(0)# f.seek(0)
+#     print(f.readlines()) # List of lines
+
+# f = open("./test.txt", "r")
+# try:
+#     print(f.read())
+# finally:
+#     f.close()  
+
+
+"""
+-Handling newlines is important because different operating systems use different characters to represent the end of a line in text files, By automatically handling newline conversions, software can ensure that text files are correctly interpreted and displayed across all platforms, maintaining data integrity and improving cross-platform compatibility
+
+-When working with text files on different computer systems, you might encounter problems because different systems use different characters to represent the end of a line, known as newline characters. Here's a simple explanation of the issues that can arise:
+    -Data Corruption: If a program doesn't recognize the newline characters used in a file, it might misinterpret the data. This can lead to errors in how the file is read or processed, potentially altering the data unintentionally
+    -Compatibility Issues: Some software is designed to work with a specific type of newline character. If it encounters a different type, it might not work correctly. For example, a program expecting Windows-style newlines might not handle Unix-style newlines properly
+    -Readability: When you open a text file on a different system, the text might look messy or misaligned if the newline characters aren't recognized. This can make it difficult to read or understand the content of the file
+
+    -Windows Newline Characters:
+        -Windows uses a combination of two characters to represent a newline: Carriage Return (CR) followed by Line Feed (LF). This is represented as \r\n
+        -When you press "Enter" in a Windows text editor, it inserts these two characters to start a new line
+    -Unix/Linux Newline Characters:
+        -Unix and Linux systems use a single character for a newline: Line Feed (LF). This is represented as \n
+        -Pressing "Enter" in a Unix/Linux text editor inserts just this one character to start a new line
+   
+    -To avoid these issues, you can:
+        -Use text editors or tools that automatically handle different newline formats
+        -Convert files to the appropriate newline format for the target system using utilities like dos2unix or unix2dos
+        -Configure your development environment to use a consistent newline format across all platforms
+"""
+# with open("./test.txt", "r") as f:
+#     print(f.read())      # Entire file
+#     f.seek(0)  # f.seek(0)
+#     print(f.readline())  # One line
+#     f.seek(0)  # f.seek(0)
+#     print(f.readlines()) # List of lines
+
+# with open("./test.txt", "r") as f:
+#     for line in f:
+#         print(line)
+
+# with open('test.txt', 'r') as file:
+#     content = file.read()
+#     print(content)
+
+# import time
+# with open('test.txt', 'r+') as file:
+#     content = file.read()
+#     print(content)
+#     file.write('\nThis is the line number 6')
+#     content = file.read()
+#     print(content)
+
+# with open('test.txt', 'w') as file:
+#     file.write('This is a new content')
+
+# with open('test.txt', 'w+') as file:
+#     file.write('This is a new content')
+#     file.seek(0)
+#     content = file.read()
+#     print(content)
+   
+   
+"""
+-In file handling, using the with statement is important for several reasons, particularly when dealing with newline handling across different operating systems:
+    -Automatic Resource Management: The with statement ensures that resources are properly managed. When you open a file using with, it automatically takes care of closing the file once the block of code is exited, even if an error occurs. This is crucial for preventing resource leaks
+    -Consistent Newline Handling: When opening files in text mode, Python automatically handles newline conversions. This means that it will translate \n to the appropriate newline character(s) for the operating system, such as \r\n on Windows. This ensures that your file operations are consistent across different platforms
+    -Cleaner Code: Using with results in cleaner and more readable code. It eliminates(remove, get rid of) the need for explicit try...finally blocks to ensure files are closed properly
+    -Error Handling: The with statement provides a context for error handling. If an error occurs within the block, the file is still closed properly, and the error can be managed or propagated as needed
+
+-with:
+    -1: to simplify exception handling and resource management.
+    -2: It leverages the context management protocol, which involves two special methods: __enter__() and __exit__()
+   
+    -A context manager is a special type of object in programming that helps manage resources efficiently. It is used with the with statement in Python to ensure that resources are properly acquired and released.
+    -Context Manager: A context manager is an object that defines the runtime context to be established when executing a with statement. It is responsible for setting up and tearing down the context
+        - __enter__() Method:
+            -When the with statement is executed, the __enter__() method of the context manager is called
+            -This method can perform any setup actions required, such as acquiring a resource
+            -The __enter__() method can also return a value that is assigned to the variable after the as keyword in the with statement
+        -Execution of the Block:
+            -The block of code within the with statement is executed. This is where you perform operations using the resource that was set up by __enter__()
+        - __exit__() Method:
+            -After the block of code is executed, the __exit__() method is called
+            -This method is responsible for cleanup actions, such as releasing the resource or closing a file
+            -The __exit__() method receives three arguments that contain information about any exception that occurred within the block: the exception type, value, and traceback. If no exception occurred, these arguments are None
+    -Automatic Resource Management:
+        -The primary advantage of using the with statement is that it ensures resources are properly managed, even if an error occurs within the block. The __exit__() method will still be called, ensuring that resources are released.
+"""
+# lines = []
+# with open("./test.txt", "r") as f:
+#     for line in f:
+#         stripped_line = line.strip()
+#         if stripped_line:
+#             lines.append(stripped_line)    
+# print(lines)
+
+
+# from os import path, remove
+# from time import sleep
+# file_to_delete = "file_to_delete.txt"
+# with open(file_to_delete, "w+") as f:
+#     f.write("This is for test and it will be deleted!")
+#     sleep(3)# sleep(3)
+# with open(file_to_delete, "r") as f:
+#     r = f.read()
+#     print(r)
+# if path.exists(file_to_delete):
+#     remove(file_to_delete)
+#     print(f"the file <{file_to_delete}> removed!")
+# else:
+#     print("The file does not exist!")
+   
+   
+# import os
+# print(os.getcwd()) #returns the current working directory
+# print(os.mkdir("./new_dir")) #creates a new directory at the specified path
+# print(os.rmdir("./new_dir"))#removes the directory at the specified path
+
+# import time
+# print(time.sleep(1))
+# print(time.time())
+
+# import os
+# from time import sleep
+# folder_path = "./test_folder"
+# file_path = f"{folder_path}/test_file.txt"
+# if os.path.exists(folder_path):
+#     print(f"the folder {folder_path} already exist!")
+# else:
+#     os.mkdir(folder_path)
+# os.mkdir(folder_path)
+
+#     print(f"the file {folder_path} created!")
+# with open(file_path, "w") as f:
+#     f.write("This is for test!")    
+# with open(file_path, "r") as f:
+#     print(f.read())
+#     sleep(5)  # sleep(5)
+# if os.path.exists(file_path):
+#     os.remove(file_path)
+#     print(f"The file '{file_path}' removed!")
+# else:
+#     print("The file does not exist!")
+# if os.path.exists(folder_path):
+#     os.rmdir(folder_path)  # os.rmdir is working for empty folder
+#     print(f"The folder '{folder_path}' removed!")
+# else:
+#     print("The folder does not exist!")
+
+
+# f = open("./test.txt", "w")
+# f.write("This is Amin1")
+# f.close()
+
+# f = open("./test.txt", "x")
+# f.write("This is Amin1")
+# f.close()
+
+# f = open("./test.txt", "a")
+# f.write("\nThis is Amin2")
+# f.close()
+
+# f = open("./test.txt", "w")
+# f.write("This is Amin1")
+# f.read() # The error you're encountering is due to attempting to read from a file that was opened in write mode ("w"). When a file is opened in write mode, it is not possible to read from it. To fix this issue, you need to close the file after writing and then reopen it in read mode ("r") to read its contents.(io.UnsupportedOperation)
+# f.close()
+
+# with open("./test.txt", "w") as f:
+#     f.write("This is Amin1")
+#     f.close() #ValueError: I/O operation on closed file.
+#     f.read()
+
+# with open('test.txt', 'r+') as file:
+#     content = file.read()
+#     print("Current content:", content)
+#     file.seek(0) # Move the file pointer to the beginning
+#     file.write("New content2\n")
+#     file.seek(0)
+#     updated_content = file.read()
+#     print("Updated content:", updated_content)
+
+
+# with open('example.txt', 'w+') as file:  # Open a file for reading and writing, truncating the file first. When you open a file in a mode that truncates it, it means that the file's content is cleared, and its size is set to zero before any new data is written. In Python, this is typically done using the "w+" mode.
+#     file.write("New content\n")
+#     file.seek(0)
+#     content = file.read()
+#     print("Content after writing:", content)
+
+"""
+-In the context of data, integration refers to the process of combining data from different sources to provide a unified view
+    -This process involves several key steps:
+        -Data Collection: Gathering data from various sources, which could include databases, spreadsheets, APIs, and more
+        -Data Transformation: Converting data into a consistent format or structure, which may involve cleaning, normalizing, and reformatting the data
+        -Data Consolidation(stabilization): Merging the transformed data into a single, cohesive dataset. This often involves resolving data conflicts and ensuring data consistency
+        -Data Loading: Storing the integrated data in a data warehouse, database, or other storage solutions for analysis and reporting
+Data integration is crucial for businesses and organizations as it enables comprehensive data analysis, improves data quality, and supports better decision-making by providing a holistic view of information across the organization
+"""
+#############################################################################################
+#############################################################################################
+#############################################################################################
+"""
+-Variables can store data of different types, and different types can do different things
+-In Python, the data type is set when we assign a value to a variable
+-Python has the following data types built-in by default, in these categories:
+    -Text Type: str-Text Type: p
+        -'', "", str()
+-'', "", p()
+
+    -Numeric Types: int, float, complex
+        -1,2,3,.. ; int()
+        -1.1, 1.2, 1.3, ... ; float()
+        -1 + 1j; complex(1j)
+    -Sequence Types: list, tuple, range
+        -[], list()
+        -(), tuple()
+        -range()
+        -List  => [] => changeable(mutable),   ordered, allow duplicate values
+        -Tuple => () => unchangeable(immutable), ordered, allow duplicate values
+            -unchangeable, constant, immutable, fixed, read-only
+    -Mapping Type: dict  
+        -{}, dict()
+        -Dict => {} => ordered, changeable, do not allow duplicates
+    -Set Types: set
+        -{}, set()
+        -set => {} => do not allow duplicate values, unordered, unchangeable, unindexed
+    -Boolean Type: bool => True, False
+        -True, False; bool()  
+    -Binary Types: bytes
+    -None Type: NoneType  
+        -None
+
+-Type conversion:
+    -we can convert from one type to another with the int(), float(), complex() methods
+        -we can not convert complex numbers into another number type
+        -int()   ->  float() & complex()
+        -float() ->  int()   & complex()
+        -float() -> no conversions allowed
+
+-In Python, data types are categorized as either mutable or immutable based on whether their values can be changed after they are created
+    -immutable => str, int, float, complex, tuple, range, bool, bytes, NoneType
+    -mutable  => list, dict, set
+    -Mutable Data Types:
+        - Mutable data types allow you to change their content without changing their identity; Lists, dictionaries, and sets; we can modify, add, or remove elements in place; Useful when we need to update data frequently
+    -Immutable Data Types:
+        -Immutable data types do not allow changes to their content once they are created; Any modification results in the creation of a new object; Useful for fixed data that should not change, ensuring data integrity
+    -In summary, mutable types can be changed in place, while immutable types cannot be altered once created
+
+-The python interpreter is the program that actually runs our python code e.g. Cpython, PyPy, Jython, IronPython
+    -The python interpreter is like a translator between our python code and the computer, making our code actually run
+
+-id() Function:
+    -The id() function returns the unique identity of an object. This identity is constant for the object during its lifetime
+    -It provides the memory address where the object is stored. However, the actual value of this address can vary each time you run the program because it depends on how the Python interpreter allocates memory at runtime
+
+-Iterable:
+    -strings, list, tuple, dictionary, set, range, file object
+    -an object or any data type is considered iterable if it implements the __iter__() method
+"""
+
+# from collections.abc import Iterable
+# print(isinstance("Hello World",                  Iterable))
+# print(isinstance( ["apple", "banana", "cherry"], Iterable))
+# print(isinstance(("apple", "banana", "cherry"),  Iterable))
+# print(isinstance({"name" : "John", "age" : 36},  Iterable))
+# print(isinstance({"apple", "banana", "cherry"},  Iterable))
+# print(isinstance(range(6), Iterable))
+
+# print(type("a"))
+# print(type(1))
+# print(type(1.1))
+# print(type(1 + 2j))
+# print(type([1, 2, 3]))
+# print(type((1, 2, 3)))
+# print(type(range(5)))  
+# print(type({"name": "a", "age": 1}))
+# print(type({"a", "b", "c"}))
+# print(type(True))
+# print(type(b"a"))
+# print(type(None)) #absence of value
+
+
+# first_name = "abcd"
+# cities = ['a', 'b', 'c', 'd' ]
+# print(f"This is before change f: {id(first_name)}")
+# print(f"This is before change c: {id(cities)}")
+
+# first_name = "efgh"
+# cities.append("e")
+# print(f"This is after change f: {id(first_name)}")
+# print(f"This is after change c: {id(cities)}")
+#############################################################################################
+#############################################################################################
+#############################################################################################
+"""
+-Strings:
+    -Strings in python are surrounded by either single quotation marks, or double quotation
+        -e.g. 'a' == "a"
+    -We can use quotes inside a string, as long as they don't match the quotes surrounding the string
+        -e.g. "This is 'a'!"
+    -Assigning a string to a variable is done with the variable name followed by an equal sign and the string
+        -e.g. letter = 'a'
+    -All string methods return new values. They do not change the original string
+    -We can assign a multiline string to a variable by using three single/double quotes
+        -in the result, the line breaks are inserted at the same position as in the code
+        -e.g. letters = '''
+        This is the first line
+        this is the second line
+        this is the third line
+        '''
+    -Strings are Arrays: Like many other popular programming languages, strings in Python are arrays of unicode characters
+    -String length: to get the length of a string, use the len() function
+    -
+   
+    -slicing:
+        -we can return a range of characters by using the slice syntax
+            -[start(inclusive):end(exclusive)]
+            -If we omit the start index, the slice starts from the beginning of the string
+            -If we omit the end index, the slice goes to the end of the string
+            -Negative indexing can be used to slice from the end of the string
+           
+    -string built-in methods: join - split
+        -capitalize, casefold, center, count, encode, endswith, expandtabs, find, format, format_map, index, isalnum, isalpha, isascii, isdecimal, isdigit, isidentifier, islower, isnumeric, isprintable, isspace, istitle, isupper, join, ljust, lower, lstrip, maketrans, partition, replace, rfind, rindex, rjust, rpartition, rsplit, rstrip, split, splitlines, startswith, strip, swapcase, title, translate, upper, zfill
+        -the most commonly used string methods are: 98%
+            -join, split, replace, strip, count, find, index, lower, format
+
+-In the context of strings, "non-overlapping" refers to occurrences of a substring that do not share any characters with each other. When counting non-overlapping occurrences of a substring within a specified range of a string, each occurrence must be distinct and separate from the others.
+    -For example, consider the string S = "abababa" and the substring sub = "aba". If you want to count non-overlapping occurrences of sub in S, you would find:
+        -The first occurrence of "aba" starts at index 0
+        -The next non-overlapping occurrence starts at index 4
+        -Thus, there are 2 non-overlapping occurrences of "aba" in "abababa"
+"""
+# print("Hello, World!")
+# print('Hello, World!')
+# first_name = "abcd"
+# print(first_name)
+# example_multiline_string = '''
+# This is the first line
+# this is the second line
+# this is the third line  
+# '''
+# print(example_multiline_string)
+
+# sample_string = "we can return a range of characters by using the slice syntax!"
+# print(sample_string[6:-1])
+# print(sample_string[-7:])
+# print(sample_string[:])
+# print(sample_string[::-1])
+
+# letters = [1, 2, 3, 4, 5]
+# print(letters[::-1])
+
+
+""""
+-Fully Qualified Domain Name (FQDN):
+    -A Fully Qualified Domain Name (FQDN) is the complete domain name for a computer, server, or service on the internet
+    -It gives the exact position of the host in the DNS (Domain Name System) hierarchy, so it can be found uniquely
+    -structure of FQDN:
+        -<hostname>.<domain>.<top-level-domain>
+-<hostname>. <domain>. <top-level-domain>
+
+            -hostname → the name of the device or server (e.g., www, mail, ftp)
+            -domain → the registered domain name (e.g., google, openai)
+            -top-level domain (TLD) → the highest level in DNS (e.g., .com, .org, .net)
+
+    -Why FQDN is Important?
+        -Ensures unique identification of devices on the internet
+        -Used in SSL certificates (e.g., secure.example.com)
+        -Needed for email servers (SMTP)
+        -Helps in network troubleshooting
+
+    -Think of FQDN as a full address for a house:
+        -House number = hostname
+        -Street = domain
+        -Country = top-level domain
+        -Without the full address, the postman (DNS) won’t know where to deliver your package (data)
+                     
+"""
+# import socket
+# fqdn = socket.getfqdn()
+# print(f"The fqdn is : {fqdn}")
+
+###strings_method###
+# # join: The join() method in Python is used to concatenate the elements of an iterable (string, list, tuple, dictionary, set, range, file object) into a single string with a specified delimiter placed between each element
+# print("_".join("Hello World"))                 # H_e_l_l_o_ _W_o_r_l_d
+# print("_".join(["apple", "banana", "cherry"])) #apple_banana_cherry
+# print("_".join(("apple", "banana", "cherry"))) #apple_banana_cherry
+# print("_".join({"name" : "John", "age" : 36})) #name_age
+# print("_".join({"apple", "banana", "cherry"})) #apple_banana_cherry
+# print("_".join(str(i) for i in range(10)))     #0_1_2_3_4_5_6_7_8_9
+
+# base_url = "https://www.google.com"
+# api_inventory = "inventory/"
+# print("/".join([base_url, api_inventory])) #https://www.google.com/inventory/
+
+# #split: splits a string into a list; we can specify the separator, default separator is any whitespace; When maxsplit is specified, the list will contain the specified number of elements plus one
+# print("a b c d".split(" "))    # ['a', 'b', 'c', 'd-e']
+# print("a b c d".split(" ")) # ['a', 'b', 'c', 'd-e']
+
+# print("a,b,c,d".split(","))    # ['a', 'b', 'c', 'd']
+# print("a,b,c,d".split(",")) # ['a', 'b', 'c', 'd']
+
+# print("a,b,c,d".split(",", 2)) # ['a', 'b', 'c,d']
+# #rsplit: split text into list from the right side
+# print("apple,banana,cherry".rsplit(",")) # ['apple,banana', 'cherry']
+# #splitlines: splits a string into a list. The splitting is done at line breaks
+# print("line1\nline2\nline3".splitlines()) # ['line1', 'line2', 'line3']
+# print("line1\nline2\nline3\n".splitlines(True)) #['line1\n', 'line2\n', 'line3\n']; Line breaks are not included in the resulting list unless keepends is given and true
+
+# import re
+# print(re.split(r'[ ,;]', "a b,c;d-e"))          #['a', 'b', 'c', 'd']
+# print(re.split(r'[ ,;]', "a b,c;d-e")) #['a', 'b', 'c', 'd']
+
+# print(re.split(r'\d+', 'abc123def456ghi'))      #['abc', 'def', 'ghi']
+# print(re.split(r'\s+', 'This is a test string', maxsplit=2))           #['This', 'is', 'a test string']
+# print(re.split(r'(?i)hello', 'HelloHELLOhello', flags=re.IGNORECASE))  # ['', '', '', '']
+# print(re.split(r'(?i)hello', 'HelloHELLOhello', flags=re. IGNORECASE))  # ['', '', '', '']
+
+ 
+# #format: formats the specified value(s) and insert them inside the string's placeholder
+# #format_map: fill string placeholders from a dict
+# data = {"name": "a", "age": 1}
+# print("My name is {name} and I am {age}.".format(name="a", age=1)) #named index;  My name is a and I am 1.
+# print("My name is {0} and I am {1}.".format("a", 1)) #numbered index; My name is a and I am 1.
+# print("My name is {} and I am {}.".format("a", 1)) #empty placeholders; My name is a and I am 1.
+# print("My name is {name} and I am {age}.".format(name=data['name'], age=data['age'])) # My name is a and I am 1.
+# print("My name is {0} and I am {1}.".format(data['name'], data['age'])) # My name is a and I am 1.
+# print("My name is {} and I am {}.".format(data['name'], data['age']))  # My name is a and I am 1.
+# print("My name is {name} and I am {age}.".format_map(data))  # My name is a and I am 1.
+# ##printf-style formatting  
+# print("My name is %s and I am 1 years old." %"AA") #My name is AA and I am 30 years old.
+# print("My name is %s and I am %d years old." %("AA", 30)) #My name is AA and I am 30 years old.
+# print("The number %d in hexadecimal is %x and in octal is %o." %(255, 255, 255)) #The number 255 in hexadecimal is ff and in octal is 377.
+# print("My name is %(name)s and I am %(age)d."%data)    # My name is a and I am 1.
+# print(f"My name is {data['name']} and I am {data['age']}.")  # My name is a and I am 1.
+
+# #replace: replace keywords
+# print("I like cats".replace("cats", "dogs"))  # I like dogs
+
+# #find: finds the first occurrence of the specified value; The find() method returns -1 if the value is not found; The find() method is almost the same as the index() method, the only difference is that the index() method raises an exception if the value is not found(Raises ValueError when the substring is not found)
+# print("hello world".find("world"))  # 6
+# print("aabbccdd".find("xx"))  # -1
+# # #rfind: finds the last occurrence of the specified value; rfind() method returns -1 if the value is not found; The rfind() method is almost the same as the rindex() method
+# print("banana".rfind("a"))          # 5
+
+# #index: finds the first occurrence of the specified value; The index() method raises an exception if the value is not found; The index() method is almost the same as the find() method, the only difference is that the find() method returns -1 if the value is not found whereas the index method raises ValueError when the substring is not found
+# print("hello world".index("world")) # 6
+# #rindex: finds the last occurrence of the specified value; The rindex() method raises an exception if the value is not found; The rindex() method is almost the same as the rfind() method
+# print("banana".rindex("a"))         # 5
+
+# #count: check how many times a word or char appears in the string
+# print("aabbacc".count("a")) # 3
+
+
+# #lower: returns a string where all characters are lower case    
+# print("PYTHON".lower())             # python
+# #islower: returns True if all the characters are in lower case, otherwise False; Numbers, symbols and spaces are not checked, only alphabet characters
+# print("python".islower())           # True
+# #upper: returns a string where all characters are in upper case; Symbols and Numbers are ignored
+# print("hello".upper())              # HELLO
+# #isupper: returns True if all the characters are in upper case, otherwise False; Numbers, symbols and spaces are not checked, only alphabet characters
+# print("USA".isupper())              # True
+# print("USA".isupper()) # True
+
+# # casefold: The casefold() method returns a string where all the characters are lower case. This method is similar to the lower() method, but the casefold() method is stronger, more aggressive, meaning that it will convert more characters into lower case, and will find more matches when comparing two strings and both are converted using the casefold() method
+# print("HELLO".casefold())           # hello
+# #Caseless comparison refers to comparing two strings in a way that ignores differences in letter casing. This means that uppercase and lowercase letters are treated as equivalent. For example, in a caseless comparison, the strings "Hello" and "hello" would be considered equal
+
+# #strip: trim spaces or unwanted chars on both sides; removes any leading, and trailing whitespaces, Leading means at the beginning of the string, trailing means at the end; we can specify which character(s) to remove, if not, any whitespaces will be removed
+# print("   hello   ".strip())        # "hello"
+# print("xxxhelloxxx".strip("x"))        # "hello"
+# #rstrip: clean trailing spaces or newline chars
+# print("hello   ".rstrip())          # "hello"
+# #lstrip: clean leading spaces from input
+# print("   hello".lstrip())          # "hello"
+
+# #startswith: returns True if the string starts with the specified value, otherwise False; e.g. check path
+# print("python3.11".startswith("python"))  # True
+# #endswith: returns True if the string ends with the specified value, otherwise False; e.g. check file extensions like '.txt' or '.csv'
+# print("report.pdf".endswith(".pdf"))  # True
+# def process_file(file_name):
+#     if file_name.endswith(".txt"):
+#         print("Processing text file")
+#     elif file_name.endswith(".csv"):
+#         print("Processing CSV file")
+
+# #capitalize: returns a string where the first character is upper case, and the rest is lower case
+# print("hello world".capitalize())   # Hello world
+
+# #title: returns a string where the first character in every word is upper case. Like a header, or a title
+# print("welcome to python".title())  # Welcome To Python
+# #istitle: returns True if all words in a text start with a upper case letter, AND the rest of the word are lower case letters, otherwise False; Symbols and numbers are ignored
+# print("The Lord Of The Rings".istitle())  # True
+
+# #isidentifier: validate if string is a valid Python variable name; returns True if the string is a valid identifier, otherwise False; A string is considered a valid identifier if it only contains alphanumeric letters (a-z) and (0-9), or underscores (_). A valid identifier cannot start with a number, or contain any spaces
+ 
+"""
+-Alphabetic Characters: Letters like A-Z, a-z
+-Digits: Numbers like 0-9
+-Alphanumeric: Combination of letters and numbers
+-Decimal Characters: A subset of numeric characters that represent base-10 numbers
+-ASCII Characters: Standard characters used in English text, including letters, digits, punctuation, and control characters
+-Numeric Characters: Includes all characters that represent numbers, such as digits, fractions, and other numeric symbols
+"""
+# #isalpha: returns True if all the characters are alphabet letters (a-z)
+# print("hello".isalpha())            # True
+# #isdigit: returns True if all the characters are digits, otherwise False; Exponents, like ², are also considered to be a digit
+# print("²345".isdigit())             # True (superscript counts as digit)
+# #isalnum: returns True if all the characters are alphanumeric, meaning alphabet letter (a-z) and numbers (0-9)
+# print("abc123".isalnum())           # True
+# print("abc123".isalnum()) # True
+
+# #isdecimal: returns True if all the characters are decimals (0-9
+# print("1234".isdecimal())           # True
+# #isascii: check if string is ASCII-only (no emojis/symbols)
+# print("Hello!".isascii())           # True
+# print("Hello!". isascii())           # True
+
+# #isnumeric: returns True if all the characters are numeric (0-9), otherwise False; Exponents, like ² and ¾ are also considered to be numeric values; "-1" and "1.5" are NOT considered numeric values, because all the characters in the string must be numeric, and the - and the . are not
+# print("Ⅻ".isnumeric())              # True (Roman numeral)
+
+# #center: return a centered string of length width
+# print("Python".center(20, "-"))     # -------Python-------
+
+
+"""
+-encode: convert text to bytes (e.g., UTF-8) for storage/transfer
+-encode() converts human-readable strings → machine-readable bytes
+-Why use encode()?
+    -To convert strings → bytes for storage, transmission, or compatibility
+-Where to use it?
+    -File handling (writing text in specific encodings)
+    -APIs / Networking (HTTP, sockets expect bytes)
+    -Databases / Legacy systems needing specific encodings
+-When to use it?  
+    -Before sending text data over a network
+    -When saving non-ASCII text to files
+    -When working with systems expecting bytes (e.g., cryptography, compression)
+-Pros
+    -Universal UTF-8 default → handles most text
+    -Enables cross-platform & cross-language compatibility
+    -Flexible error handling (ignore, replace, etc.)
+    -Required for binary I/O & protocols
+-Cons:
+    -Wrong encoding choice → corrupted text (mojibake)
+    -Extra complexity with multiple encodings
+    -Risk of data loss if errors ignored
+    -Can be overkill for simple ASCII-only tasks
+"""
+# txt = "My name is Ståle"
+# print(txt.encode()) # b'My name is St\xc3\xa5le'
+
+# #expandtabs: align text when tabs are used
+# print("a\tb\tc".expandtabs(4))      # a   b   c
+
+#A string is whitespace if all characters in the string are whitespace and there is at least one character in the string
+
+# #isspace: detect if a string is only spaces/tabs
+# print("   ".isspace())              # True
+
+# #isprintable: returns True if all the characters are printable, otherwise False, Example of none printable character can be carriage return and line feed. ensure text has no control chars before printing
+# print("Hello!".isprintable())   # True
+# print("Hello!". isprintable())   # True
+
+# print("\n".isprintable())       # False
+# print("\t".isprintable())       # False
+
+# #rjust: format right-aligned output
+# print("dog".rjust(10, "."))         # .......dog
+# print("dog".rjust(10, "."))         # ....... dog
+
+# #ljust: format columns for text tables
+# print("cat".ljust(10, "."))         # cat.......
+
+"""
+-partition():
+    -This methods are particularly useful when we need to isolate specific parts of a string for further processing
+    -File path: when dealing with file paths, we might use rpartition to separate the directory path from the file name
+    -URL parsing: we might use partition to separate a URL into protocol, domain and path
+    -Data processing: when processing data that includes key-value pairs, we might use partition to separate keys from values  
+"""
+# #partition: split string into 3 parts around separator
+# print("hello=world".partition("="))   # ('hello', '=', 'world')
+# #rpartition: split from the right at last separator
+# print("hello=world=again".rpartition("=")) # ('hello=world', '=', 'again')
+
+"""
+-translate():
+    -Replaces characters in a string with other characters, all at once, based on rules you define
+-maketrans():
+    -Helps you build those rules (mapping table) for translate()
+-Together, they let you replace multiple characters in one go — much faster and cleaner than writing many .replace() calls
+
+-Why Use translate() Instead of replace()?
+    -Efficiency: Runs faster, especially for long strings or many replacements.
+    -Simplicity: One clean rule table instead of chaining .replace() multiple times.
+    -Flexibility: Works with single chars, groups of chars, or even deleting chars (map them to None).
+
+-When to Use?
+    -Data Cleaning: Strip out unwanted characters (e.g., punctuation)
+    -Text Normalization: Convert accented letters → plain letters
+    -Cryptography: Simple substitution ciphers (replace letters with others)
+
+-Where It’s Useful
+    -Natural Language Processing (NLP) → preprocessing text before analysis
+    -Data Science Pipelines → clean messy text data
+    -Web Scraping → clean extracted HTML/text quickly
+
+-Common Pitfalls:
+    -Forgetting that dictionary keys must be ASCII codes (use ord())
+    -Using unequal string lengths in maketrans("abc", "12") → ❌ error
+    -translate() works only on single characters, not substrings
+
+-maketrans() builds rules → translate() applies them → bulk character replacement, clean and fast.
+"""
+# #translate: replace multiple characters at once
+# #maketrans: build translation tables for replace/encode
+# trans = str.maketrans("aeiou", "12345")
+# print("hello world".translate(trans))  # h2ll4 w4rld
+# table = str.maketrans("abc", "123")
+# print("abc cab".translate(table))   # 123 321
+# print("abc cab".translate(table)) # 123,321
+
+# translation_dict = {ord('a'): '1', ord('b'): '2', ord('c'): '3'}
+# result = "abcde".translate(translation_dict)
+# print(result)  # Output: 123de
+
+# #zfill: The zfill() method adds zeros (0) at the beginning of the string, until it reaches the specified length
+# print("42".zfill(5))   # 00042
+
+# #swapcase: returns a string where all the upper case letters are lower case and vice versa
+# print("Hello World".swapcase())     # hELLO wORLD
+
+# def count_non_overlapping(S, sub, start=0, end=None):
+#     if end is None:
+#         end = len(S)
+# end = len(S)
+
+#     return S.count(sub, start, end)
+# S = "abababa"
+# sub = "aba"
+# start = 0
+# print(count_non_overlapping(S, sub, start))
+
+# #check string: to check if a certain phrase or character is present in a string, we can use the keyword in
+# txt = "The best things in life are free!"
+# print("free" in txt) #True
+
+# email_content = "Congratulations! You have won a lottery. Please contact us to claim your prize!"
+# keyword = "lottery"
+# if keyword in email_content:
+#     print("This email might be spam because it contains the word 'lottery'.")
+# else:
+#     print("This email does not contain the keyword 'lottery'.")
+
+# txt = "The best things in life are free!"
+# print("expensive" not in txt) #True
+
+""""
+-string concatenation:
+    -to concatenate, or combine, two strings we can use the + operator
+    -we can not concat numbers and variables with + (TypeError), instead we have to use F-String
+"""
+# first_name = "a\"b\""
+# last_name= "b"
+# print(first_name + last_name) #ab
+
+# first_name = "a"
+# age = 1
+# print(first_name + age) #TypeError: can only concatenate str (not "int") to str
+"""
+-Escape Character:
+    -to insert characters that are illegal in a string, use an escape character
+    -an escape character is a backslash \ followed by the character we want to use
+        -NewLine:          \n (insert a new line)
+        -Carriage Return:  \r (moves the cursor to the beginning of the line)
+        -Tab:              \t (inserts a horizontal tab)
+"""
+# test_escape_character = "Hello, World!\nThis is a new line.\rCarriage return example.\tThis is a tab."
+# print(test_escape_character)
+"""
+-String Format:
+    -F-string allows us to format selected parts of a string
+    -To specify a string as an f-string, simply put an f in front of the string literal, and add curly brackets {} as placeholder for variables and other operations, a placeholder can contain variables, operations, functions, and modifiers to format the value
+        -a modifier is included by adding a colon : followed by a legal formatting type
+   
+"""
+# age = 1
+# txt = f"My name is a, I am {age} years old!"
+# print(txt)
+
+# score = 2.123
+# txt = f"I passed Mathematics with a score of {score:.1f} out of 5"
+# print(txt)
+
+# price = 10
+# discount_rate = 0.2
+# discounted_price = price * (1 - discount_rate)
+# calculate_discount = f"The price after discount is {int(discounted_price)} !"
+# calculate_discount = f"The price after discount is {int(price * (1 - discount_rate))} !"
+# print(calculate_discount)
+
+
+# price = 999
+# msg = f"It is very {'expensive' if price > 1000 else 'cheap'}"
+# print(msg)
+
+##modifier in F-String
+# # Percentage format :%
+# success_rate = 0.567
+# message = f"The success rate is {success_rate:.2%}."
+# print(message) #The success rate is 56.70%.
+
+
+# value = 0.1234
+# print(f"{value:%}")        # 12.340000%
+# print(f"{value:.2%}")      # 12.34%
+
+# #Fixed Point Number Format
+# pi = 3.14159
+# ft = 3.14159
+
+# formatted_pi = f"Pi to two decimal places is {pi:.2f}."
+# print(formatted_pi)
+
+# x = 1234.567
+# print(f"{x:f}")     # 1234.567000   (6 decimals by default)
+# print(f"{x:.2f}")   # 1234.57       (rounded to 2 decimals)
+
+
+# #Thousand separator :,
+# large_number = 1000000
+# formatted_large_number = f"The large number is {large_number:,}"
+# print(formatted_large_number)
+
+# x = 1234567.89
+# print(f"{x:,}")      # 1,234,567.89
+
+# #Space for Positive Numbers ( )
+# positive_number = 12
+# negative_number = -12
+# formatted_positive = f"Positive number: {positive_number: }"
+# formatted_negative = f"Negative number: {negative_number: }"
+# print(formatted_positive)
+# print(formatted_negative)
+
+# print(f"{7: }")    #  7   (space before positive)
+# print(f"{-7: }")   # -7
+
+""""
+-String format():
+    -the format() method formats the specified value(s) and insert them the string's placeholder
+    -the format() method returns the formatted string
+"""
+# age = 36
+# txt = "My name is John, I am " + age
+# print(txt) #TypeError: can only concatenate str (not "int") to str
+
+
+# #named index
+# txt1 = "My name is {fname}, I'm {age}".format(fname = "a", age = 1)
+# #numbered index
+# txt2 = "My name is {0}, I'm {1}".format("b",2)
+# #empty placeholders
+# txt3 = "My name is {}, I'm {}".format("c",3)
+# print(txt1 +  "\n" + txt2+  "\n" +  txt3)
+# print(txt1 + "\n" + txt2+ "\n" + txt3)
+
+
+"""
+-% operator formatting style also called printf-style formatting
+    - % → string, %d → integer, %f → float
+"""    
+# print("My name is %s and I am 1 years old." %"AA") #My name is AA and I am 30 years old.
+# print("My name is %s and I am %d years old." %("AA", 30)) #My name is AA and I am 30 years old.
+# print("The price of the item is $%.2f." %(19.99)) #The price of the item is $19.99.
+# print("The temperature is %d degrees and the humidity is %.1f%%." % (25, 60.5)) #The temperature is 25 degrees and the humidity is 60.5%.
+# print("The number %d in hexadecimal is %x and in octal is %o." %(255, 255, 255)) #The number 255 in hexadecimal is ff and in octal is 377.
+# print("The value is |%s| and the number is |%d|." %("test", 42)) #The value is |test| and the number is |42|.
+
+# data = {'city': 'Helsinki', 'population': 631695}
+# print("The city of %(city)s has a population of %(population)d." % data) #The city of Helsinki has a population of 631695.
+
+# data = {'temperature': 23.456}
+# print("The current temperature is %(temperature).2f degrees Celsius." % data) #The current temperature is 23.46 degrees Celsius.
+
+# data = {'name': 'AA', 'age': 30, 'height': 5.7}
+# print("Name: %(name)s, Age: %(age)d, Height: %(height).1f feet." % data) # Name: AA, Age: 30, Height: 5.7 feet.
+
+# weather = {"city": "Helsinki", "temperature": -5, "condition": "snowy"}
+# print("Weather in %(city)s: %(temperature)d°C and %(condition)s" % weather) #Weather in Helsinki: -5°C and snowy
+
+# name = 'a'
+# age = 1
+# print("My name is %s and I am %d years old." % (name, age))  # My name is a and I am 1 years old.
+
+# language = 'Python'
+# version = 3.123
+# print("I code in %s version %.2f" % (language, version))  # I code in Python version 3.12
+
+# num = 42
+# print("Number: %5d" % num)  # Number:    42 (width = 5)
+
+# pi = 3.14159265
+# ft = 3.14159265
+
+# print("Pi = %.2f" % pi)  # Pi = 3.14 (2 decimal places)
+# print("Pi = %.2f" % pi) # Pi = 3.14 (2 decimal places)
+
+# print("Pi = %8.3f" % pi)  # Pi =    3.142 (width = 8, precision = 3)
+
+# num = 42
+# print("Padded: %05d" % num)  # Padded: 00042 (width = 5, pad with 0)
+
+# word = "Python"
+# print("Right: %10s" % word)  # Right:     Python
+# print("Left : %-10s!" % word)  # Left : Python   !
+
+# num = 255
+# print("Decimal: %d" % num)  # Decimal: 255
+# print("Hex    : %x" % num)  # Hex    : ff
+# print("Octal  : %o" % num)  # Octal  : 377
+# print("Octal : %o" % num) # Octal : 377
+
+# print("Upper  : %X" % num)  # Upper  : FF
+
+# discount = 20
+# print("Discount: %d%% off" % discount)  # Discount: 20% off
+
+# data = {"name": "AA", "age": 30}
+# print("Name: %(name)s, Age: %(age)d" % data)  # Name: AA, Age: 30
+# Print("Name: %(Name)s, Previous: %(Before)D" % Data) # Name: A, Before: 30
+
+
+#############################################################################################
+#############################################################################################
+#############################################################################################
+"""
+-RegEx:    
+    -Regular Expressions(regex) are sequences of characters that define a search pattern, they are commonly used for string matching, validation, and manipulation
+   
+    -import re
+        - re.findall(): Get all matches from a string → returns a list of strings  
+        - re.search(): Find the first match only → returns a match object (use .group() to get the text)  
+        - re.split(): Split(cut) text into parts using a pattern → returns a list of strings  
+        - re.sub(): Find and replace matches with another string → returns a string  
+ 
+- re.findall(pattern, string): Returns a list containing all matches
+- re.search(pattern, string): Finds the FIRST match only → returns a match object, otherwise None
+- (re.search(pattern, string)).group() : to get the actual matched text  match objects
+- re.split(pattern, string): Splits a string by a pattern → returns a list of strings; Useful for splitting by multiple delimiters like spaces, commas, semicolons
+- re.sub(pattern, repl, string): Replaces all matches with another string → returns a string; Commonly used for text cleaning (like hiding numbers or emails)
+
+- ? : Zero or one occurrences
+- * : Zero or more occurrences
+- + : One or more occurrences
+    -The + quantifier matches one or more occurrences of the preceding element. This means that the element must appear at least once
+    -The * quantifier matches zero or more occurrences of the preceding element. This means that the element can appear any number of times, including not at all
+    -Teh quantifier ? matches zero or one repetition of the preceding element. This means that the element can appear either once or not at all
+
+-Why use r"..." in regex?
+    -In normal strings, \ (backslash) is used for escape sequences like:
+        - \n = newline,  \t = tab, \\ = literal backslash
+    -In raw strings (r"..."), Python does not treat \ as special, This is important because regex uses a lot of backslashes (\d, \w, \s, etc.)
+
+"""
+import re
+
+# print( "this is new line \n")
+# print(r"this is new line \n")
+
+# print(re.findall(r"\d", "I have 2 cats and 3 dogs"))  # ['2', '3']
+
+# print(re.search(r"\d", "I have 2 cats").group())    # '2'
+# print(re.search(r"\d", "I have 2 cats and 3 dogs").group())  # '2'
+
+# txt = "regular expression(re) is a sequence of characters that forms a search pattern"
+# search_result = re.search("^regular.*pattern$", txt)
+# print(search_result) #<re.Match object; span=(0, 7), match='regular'>
+# print(search_result.group()) #regular
+
+# txt = "This is Warsaw"
+# print(re.search(r"^This.*Warsaw$", txt)) #<re.Match object; span=(0, 14), match='This is Warsaw'>
+# print((re.search(r"^This.*Warsaw$", txt)).group()) # This is Warsaw
+
+# print(re.split(r"[;,\s]", "apple,banana;orange grape"))  # ['apple', 'banana', 'orange', 'grape']
+# print(re.split(r"[;,\s]", "apple,banana; orange grape"))  # ['apple', 'banana', 'orange', 'grape']
+
+
+# print(re.sub(r"\d", "X", "My number is 123"))          # 'My number is XXX'
+
+## anonymizing sth:
+    #-Anonymization: This technique is useful for protecting privacy in datasets by removing or masking personal identifiers
+# email_pattern = r"[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"
+# email_pattern = r"[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\. [a-zA-Z]{2,}"
+
+# replace_chr = "xxx"
+# text = "My email address is abc.def_ghi@gmail.com"
+# result = re.sub(email_pattern, replace_chr, text, count=1) #My email address is xxx
+# print(result)
+
+
+# # [] → Match any one of the characters inside the brackets
+# print(re.findall(r"[ami]", "this is amin"))  # ['i', 'i', 'a', 'm', 'i']
+# print((re.search(r"[ami]", "this is amin")).group())  # i
+# print(re.split(r"[ami]", "this is amin"))    # ['th', 's ', 's ', '', '', 'n']
+# print(re.split(r"\s", "this is amin"))       # ['this', 'is', 'amin']
+
+# # \d → Match digits (0–9)
+# print(re.findall(r"\d+", "abc123xyz"))  # ['123']
+# print(re.findall(r"\d+", "abcxyz"))  # []
+
+# # . → Match any single character (except newline)
+# print(re.findall(r"a.", "abc def g! abcdefg ae"))  #['ab', 'ab', 'ae']
+# print(re.findall(r"a...", "aa abc adef aghei")) #['aa a', 'adef', 'aghe']
+
+# # ^ → Match only if at the start of the string
+# print(re.findall(r"^Hello", "Hello World"))  # ['Hello']
+# print(re.findall(r"^a", "bcd"))  # []
+
+# # $ → Match only if at the end of the string
+# print(re.findall(r"world$", "Hello world"))  # ['world']
+
+# # # ? → Match zero or one repetition (optional)
+# # print(re.findall(r"ab?", "a ab abb abbb"))  # ['a', 'ab', 'ab', 'ab']
+
+# # # * → Match zero or more repetitions
+# # print(re.findall(r"ab*", "a ab abb abbb"))  # ['a', 'ab', 'abb', 'abbb']
+
+# # + → Match one or more repetitions
+# print(re.findall(r"ab+", "a ab abb abbb"))  # ['ab', 'abb', 'abbb']
+# #In regular expressions, the + quantifier applies to the element immediately preceding it. In the pattern ab+, the + affects only the b, not the a
+
+# # {n} → Match exactly n times, Exactly the specified number of occurrences
+# print(re.findall(r"\d{3}", "123 4567 89 1"))  # ['123', '456']
+# print(re.findall(r"\s{3}", "123 4567   89"))  # ['   ']
+
+# # {n, m} → Match between n and m times
+# print(re.findall(r"\d{2,4}", "1 12 123 1234 12345"))  # ['12', '123', '1234', '1234']
+
+# # | → Match either pattern on the left or right side
+# print(re.findall(r"cat|dog", "I love cats and dogs"))  # ['cat', 'dog']
+
+#Explain more about it
+# # () → Capture a group of characters
+# print(re.findall(r"(ab)+", "ababab xyz xyz"))  # ['ab']
+# print(re.findall(r"(ab)|(xyz)", "ababab xyz xyz"))  # [('ab', ''), ('ab', ''), ('ab', ''), ('', 'xyz'), ('', 'xyz')]
+# print(re.findall(r"(ab)|( xyz)", "ababab xyz xyz")) # [('ab', ''), ('ab', ''), ('ab', ''), ('', 'xyz'), ('', 'xyz')]
+
+
+# # \b → Match a whole word (word boundary)
+# print(re.findall(r"\bcat\b", "a cat runs"))  # ['cat']
+# print(re.findall(r"\bcat\b", "a cat runs")) # ['cat']
+
+# print(re.findall(r"\babc\b", "a ab abc abcd "))  # ['abc']
+# print(re.findall(r"\babc\b", "a ab abc abcd ")) # ['abc']
+
+# print(re.findall(r"\babc", "a ab abc abcd "))  # ['abc', 'abc']
+# print(re.findall(r"\babc", "a ab abc abcd ")) # ['abc', 'abc']
+
+
+# # \w → Match word characters (letters, digits, underscore)
+# print(re.findall(r"\w+", "Hi_123!"))  # ['Hi_123']
+# print(re.findall(r"\w+", "Hi-123!"))  # ['Hi', '123']
+# print(re.findall(r"\w+", "aB01_"))  # ["aB01_"]
+
+# # \s → Match whitespace (spaces, tabs, newlines)
+# print(re.findall(r"\s+", "a  b   c"))  # ['  ', '   ']
+
+# # [abc] → Match 'a' or 'b' or 'c'
+# print(re.findall(r"[abc]", "this is amin"))  # ['a']
+# print(re.findall(r"[abc]", "a ab abc abcd"))  # ['a', 'a', 'b', 'a', 'b', 'c', 'a', 'b', 'c']
+# print(re.findall(r"[abc]", "a ab abc abcd")) # ['a', 'a', 'b', 'a', 'b', 'c']
+
+
+# # [a-n] → Match lowercase letters between a–n
+# print(re.findall(r"[a-n]", "Python"))  # ['h', 'n']
+
+# # [^abc] → Match any character EXCEPT a, b, or c
+# print(re.findall(r"[^abc]", "abcxyz"))  # ['x', 'y', 'z']
+# print(re.findall(r"[^abc]", "abcxyz")) # ['x', 'y', 'z']
+
+
+# # [0123] → Match any of 0, 1, 2, or 3
+# print(re.findall(r"[0123]", "1029345"))  # ['1', '0', '2', '3']
+
+# # [0-9] → Match any digit 0–9
+# print(re.findall(r"[0-9]", "room 123"))  # ['1', '2', '3']
+
+# # [0-5][0-9] → Match any 2-digit number between 00–59
+# print(re.findall(r"[0-5][0-9]", "07:45 89"))  # ['07', '45']
+
+# # [a-zA-Z] → Match any letter (lowercase or uppercase)
+# print(re.findall(r"[a-zA-Z]", "Hi 123"))  # ['H', 'i']
+# print(re.findall(r"[A-Z][a-z]", "Hi Am iN AMIN 123"))  #['Hi', 'Am']
+
+# # [+] → Match a literal '+'
+# print(re.findall(r"[+=]", "a+b=c"))  # ['+', '=']
+
+"""
+-Match object:
+    -A match object is an object containing information about the search and the result, If there is no match, the value None will be returned, instead of the match object
+        -.group() → The actual matched text
+        -.span() → Start and end positions of the match
+        -.string → The original string      
+"""
+# match = re.search(r"\d+", "My age is 25")
+# print(match)  #<re.Match object; span=(10, 12), match='25'>
+# print(match.group())  # '25'
+# print(match.span())  # (10, 12)
+# print(match.string)  # 'My age is 25'
+#############################################################################################
+#############################################################################################
+#############################################################################################
+"""
+-Try Except:
+    -Try Block:
+        -Use the try block to wrap the code that might cause an error. This allows you to test for exceptions without stopping the program
+    -Except Block:
+        -If an error occurs in the try block, the except block is executed. This is where you can handle the error, such as logging it or providing a user-friendly message
+    -Else Block:
+        -The else block runs if no exceptions are raised in the try block. It's useful for code that should only execute when the try block is successful
+    -Finally Block:
+        -The finally block runs no matter what—whether an exception was raised or not. It's often used for cleanup actions, like closing files or releasing resources
+
+-summary:
+    -try → risky code
+    -except → handles the specific error
+    -else → runs only if no error occurred
+    -finally → always runs (cleanup, logging, closing connections, release resources)
+
+-key points:
+    -Error Handling: Prevents your program from crashing due to unexpected errors
+    -Specific Exceptions: You can catch specific exceptions (e.g., ZeroDivisionError) to handle different error types appropriately
+    -Resource Management: Use the finally block to ensure resources are released properly, regardless of whether an error occurred
+
+-Here are some common exceptions we might encounter:
+    -ZeroDivisionError, ValueError, TypeError, IndexError, KeyError, AttributeError, FileNotFoundError, IOError, NameError, OverflowError, RuntimeError
+
+-Win key + . OR win key + ; => open emoji
+
+except Exception as e:
+    # logging.exception("Failed to load configuration") #full trace
+    #logging.error(f"Failed to load configuration: {e}") #show jus msg
+    logging.error("Failed to load configuration: %s: %s", e.__class__.__name__, e) #show error + msg
+"""
+# # print(x) #NameError: name 'x' is not defined
+# try:
+#     print(1)
+#     # x = 10
+# # x = 10
+
+#     print(x)
+# except NameError as e:
+#     print(2)
+#     print("The variable 'x' is not defined!") #The variable 'x' is not defined!
+# except Exception as e:
+#     print(3)
+#     print(f"{e} ") # name 'x' is not defined
+#     print(f"{e.__class__}: {e} ") # <class 'NameError'>: name 'x' is not defined
+#     print(f"{(e.__class__).__name__}: {e} ") # NameError: name 'x' is not defined
+# else:
+#     print(4)
+#     print(f"the variable x is {x}.")
+# finally:
+#     print(5)
+#     print("Execution completed!")    
+       
+# print(123)
+# print(456)
+
+
+# age = int(input("Enter your age: "))
+# if age < 0:
+#     raise Exception("Age can not be negative number!")
+
+# msg = "hello"
+# if not type(msg) is int:
+#   raise TypeError("msg can be only integers.")
+
+
+"""
+raise vs try/except:
+    -raise → 🚫 Stop, this is not allowed;                              Use when rules are broken, like Insufficient funds
+    -try/except → 🤲 If something breaks, don’t crash, do this instead; Use when mistakes happen by accident, like typo
+   
+-try/except = handles accidental mistakes (like typos)
+-raise = enforces rules (like age cannot be negative)
+
+| Situation                                   | Use `raise`                   | Use `try/except`   |
+| ------------------------------------------- | ----------------------------  | -----------------  |
+| Something is **impossible or illegal**      | ✅ Stop program / throw error| ❌ Not suitable    |
+| Something is **a user mistake or accident** | ❌ Not suitable              | ✅ Catch & recover |
+
+"""
+
+# age = int(input("Enter your age: "))
+# if age < 0:
+#     raise Exception("Age cannot be negative!")  # rule broken → stop
+
+
+# try:
+#     age = int(input("Enter your age: "))
+# except:
+#     print("Please enter a number, not text!")  # mistake → friendly message
+
+
+# try:
+#     balance = 100
+# balance = 100
+
+#     withdraw = int(input("Enter your age: "))  
+#     if withdraw < balance:                            
+#         raise Exception("Insufficient funds")  
+#     print(f"Your balance {balance} is not much enough to get {withdraw}")
+# except ValueError:  
+#     print("Please enter a valid number/ positive number!")
+# except Exception as e:   # catches our custom raise
+#     print(e)# print(e)
+   
+
+# while True:  
+#     try:
+#         age = int(input("Enter your age: "))  
+#         if age < 0:  
+#             raise Exception("Age cannot be negative!")  
+#         print(f"Registration successful! Your age: {age}")
+#         break  # break
+#     except ValueError:  
+#         print("Error: Please enter a valid number!")
+#     except Exception as e:  
+#         print(f"Error: {e}")
+
+
+# print("\n--- ZeroDivisionError: Raised when division or modulo by zero takes place ---")
+# try:
+#     num_user = int(input("Enter number of user: "))
+#     avg = 100 / num_user
+# except ZeroDivisionError:
+#     print("❌ Cannot divide by zero user.")
+# else:
+#     print(f"✅ Average score: {avg}")
+# finally:
+#     print("✔ Division attempt finished.")
+
+
+# print("\n--- ValueError: Raised when the type is right but the value is invalid ---")
+# class NegativeAgeError(Exception):
+#     "Exception raised for entering a negative age."
+#     pass
+
+# try:
+#     age = int(input("Enter your age: "))
+#     if age < 0:
+#         raise NegativeAgeError("Age cannot be negative!")
+# except ValueError:
+#     print("❌ Invalid input! Please enter a number")
+# except NegativeAgeError as e:
+#     print(e)# print(e)
+# except Exception as e:
+#     print(e)# print(e)
+# else:
+#     print(f"✅ Your age is {age}")
+# finally:
+#     print("✔ Age input handled")
+
+
+# print("\n--- TypeError: when an operation is used with the wrong type ---")
+# try:
+#     result = "Price: " + 50 # wrong operation
+# except TypeError:
+#     print("❌ to combine or operate on values of different, incompatible types")
+# else:
+#     print(f"✅ Result: {result}")
+# finally:
+#     print("✔ Type check complete")
+
+
+# print("\n--- IndexError: when accessing a list index that doesn’t exist ---")
+# cart = ["apple", "banana"]
+# try:
+#     print(cart[3])
+# except IndexError:
+#     print("❌ Item not found in cart")
+# else:
+#     print("✅ Item found in cart")
+# finally:
+#     print("✔ Cart check finished")
+
+
+# print("\n--- KeyError: when a dictionary key is not found ---")
+# users = {"aa": 25, "bb": 30}
+# try:
+#     print(users["AA"])
+# except KeyError:
+#     print("❌ User not found in database")
+# else:
+#     print("✅ User retrieved successfully")
+# finally:
+#     print("✔ User lookup completed")
+
+
+# print("\n--- AttributeError: when calling an attribute/method that doesn’t exist ---")
+# name = "Python"
+# try:
+#     name.reverse()
+# except AttributeError:
+#     print("❌ Strings do not have a reverse method")
+# else:
+#     print("✅ Method executed successfully")
+# finally:
+#     print("✔ Attribute check done")
+
+
+# print("\n--- FileNotFoundError: when trying to open a directory/file that doesn’t exist ---")
+# try:
+#     with open("non_existing_file.txt", "r") as f:
+#         content = f.read()
+# except FileNotFoundError:
+#     print("❌ File not found")
+# else:
+#     print("✅ File read successfully")
+# finally:
+#     print("✔ File operation complete")
+
+
+# print("\n--- IOError, OSError: when an I/O operation fails ---")
+# try:
+#     with open("/restricted/file.txt", "w") as f:
+#         f.write("test")
+# except IOError:
+#     print("❌ I/O operation failed (maybe no permission)")
+# else:
+#     print("✅ File written successfully")
+# finally:
+#     print("✔ I/O handling complete")
+
+
+
+# print("\n--- ImportError: when an import statement fails to find the module definition ---")
+# try:
+#     import non_existing_module
+# except ImportError:
+#     print("❌ Module not found. Please install/define it first")
+# else:
+#     print("✅ Module imported successfully")
+# finally:
+#     print("✔ Import handling finished")
+
+
+# print("\n--- NameError: when a local or global name is not found ---")
+# try:
+#     print(unknown_var)
+# except NameError:
+#     print("❌ Variable is not defined")
+# else:
+#     print("✅ Variable exists")
+# finally:
+#     print("✔ Name check complete")
+   
+
+# print("\n--- OverflowError: when the result of an arithmetic operation is too large to be expressed ---")
+# try:
+#     result = 10.0 ** 1000
+# except OverflowError:
+#     print("❌ Number too large to calculate")
+# else:
+#     print(f"✅ Result is {result}")
+# finally:
+#     print("✔ Overflow check complete")
+       
+
+# print("\n--- RuntimeError: when an error is detected that doesn’t fall in any of the other categories ---")
+# def recursive():
+#     return recursive()  # infinite recursion
+# try:
+#     recursive()
+# except RuntimeError as e:
+#     print(f"❌ Runtime error occurred: {e}")
+# else:
+#     print("✅ Recursive call executed")
+# finally:
+#     print("✔ Runtime error handling done")
+
+
+#except Exception as e (catch almost all errors) VS  except RuntimeError as e (catch just runtime error)
+# try:
+#     raise RuntimeError("Something went wrong")
+# except RuntimeError as e:
+#     print("1-Caught a RuntimeError:", e)
+
+
+# try:
+#     raise ValueError("Bad value")
+# except RuntimeError as e:
+#     print("2-Caught a RuntimeError:", e)
+
+
+# try:
+#     raise ValueError("Bad value")
+# except Exception as e:
+#     print("3-Caught an Exception:", e)
+
+
+"""
+-In production code, people often:
+    -Group exceptions that are logically related (like input errors, file errors, math errors)
+    -Use except Exception as e: for a catch-all fallback, but usually after handling known errors first
+
+-ValueError, TypeError, RuntimeError:
+    -A ValueError in Python is raised when a function receives an argument of the correct type but an inappropriate value. This typically occurs when the value does not meet the criteria expected by the function. To resolve a ValueError, ensure that the values you are passing to functions are appropriate and meet the expected criteria.
+    -Here are some common scenarios where a ValueError might be raised:
+        -Conversion Errors: Trying to convert a string that does not represent a number into an integer or float
+            -int("abc")  # Raises ValueError
+        -Invalid Range: Providing a number that is outside the acceptable range for a function
+            -import math
+            -math.sqrt(-1)  # Raises ValueError because square root of a negative number is not defined in real numbers
+        -Function-Specific Constraints: Passing a value that does not meet specific constraints of a function
+            -import datetime
+            -datetime.date(2023, 2, 30)  # Raises ValueError because February 30th is not a valid date
+   
+    -A TypeError in Python typically occurs when an operation or function is applied to an object of inappropriate type. This error message suggests that a function or operation received an argument of a type it cannot handle. To resolve a TypeError, Check the function or operation to ensure the arguments are of the expected type. Use type conversion functions like int(), str(), or float() to convert data types as needed. Review the function definition to ensure the correct number of arguments are being passed
+    -Here are some common scenarios that might lead to a TypeError:
+        -Incorrect Data Type: Passing a string to a function that expects an integer, or vice versa.
+            -result = "Hello" + 5  # This will raise a TypeError
+        -Function Arguments: Providing the wrong number of arguments to a function    
+            -def add(a, b):
+            -    return a + b
+            -result = add(5)  # This will raise a TypeError
+        -Unsupported Operations: Performing operations that are not supported by the data types involved
+            -result = [1, 2, 3] + "abc"  # This will raise a TypeError
+       
+    -A RuntimeError in Python is a generic error that indicates something went wrong during the execution of a program, but it doesn't specify what exactly caused the error. This type of error is often used when no other more specific exception fits the situation
+        -To troubleshoot a RuntimeError, consider the following steps:
+            -Check the Error Message: The error message accompanying the RuntimeError might provide additional context or clues about what went wrong
+            -Review the Stack Trace: The stack trace will show you the sequence of function calls that led to the error. This can help you pinpoint where in your code the error occurred
+            -Debugging: Use debugging tools or insert print statements to check the values of variables and the flow of execution around the point where the error occurs
+            -Consult Documentation: If the error is related to a specific library or module, consult its documentation for any known issues or additional information about the error
+            -Check for Common Issues: Some common causes of RuntimeError include
+                -Infinite loops or excessive recursion
+                    -Infinite Loops: This happens when a loop continues endlessly because the exit condition is never met. For example, a while loop that never reaches a False condition
+                    -Excessive Recursion: This occurs when a function calls itself too many times without a proper base case, leading to a stack overflow
+                -Resource exhaustion (e.g., memory or file handles)
+                    -This happens when your program uses up all available resources, such as memory or file handles. For instance, opening too many files without closing them can exhaust file handles
+                -Incorrect usage of a library or API
+                    -This occurs when a library or API is used in a way that is not intended or documented, leading to unexpected behavior or errors. For example, passing incorrect arguments to a function
+"""
+
+# print("\n--- User Input Example ---")
+# try:
+#     num = int(input("Enter a number to divide 100: "))
+#     result = 100 / num
+# except (ValueError, ZeroDivisionError, RuntimeError) as e:
+#     print(f"❌ Input error: {e}")
+# else:
+#     print(f"✅ Division result: {result}")
+# finally:
+#     print("✔ Input handling complete")
+
+
+# print("\n--- File Handling Example ---")
+# try:
+#     with open("data.txt", "r") as f:
+#         content = f.read()
+# except (FileNotFoundError, IOError, OSError) as e:
+#     print(f"❌ File error: {e}")
+# else:
+#     print("✅ File read successfully:", content)
+# finally:
+#     print("✔ File operation finished.")
+
+
+# print("\n--- Data Access Example ---")
+# data = {"users": ["AA", "bob"]}
+# try:
+#     print(data["users"][5])  # Key exists but index is out of range
+# except (KeyError, IndexError) as e:
+#     print(f"❌ Data access error: {e}")
+# else:
+#     print("✅ Data retrieved successfully")
+# finally:
+#     print("✔ Data lookup complete")
+
+
+# print("\n--- Math Operation Example ---")
+# try:
+#     # risky calculation
+#     result = "5" + 10  # causes TypeError
+#     big = 10.0 ** 1000 # could cause OverflowError
+# except (TypeError, OverflowError) as e:
+#     print(f"❌ Math error: {e}")
+# else:
+#     print(f"✅ Calculation successful: {result}, {big}")
+# finally:
+#     print("✔ Math check complete.")
+
+
+"""
+-Raising our own exceptions:
+    -Sometimes Python won’t complain, but we know something is wrong
+    -raise ExceptionType("message") → stops program and throws error/ to stop execution with a custom error
+   
+-Custom exception classes:
+    -Built-in errors aren’t always descriptive
+    -Create our own error types by subclassing Exception
+   
+-Exception hierarchy:
+    -Exceptions are checked top to bottom. Always catch specific exceptions first → then general Exception
+   
+-Logging instead of print:
+    -print() is fine for practice, but in real apps use logging. Logs can include time, severity, and message. Can be written to files, servers, monitoring tools.
+   
+"""
+# # Raising our own exceptions: Use in validation, API checks, business rules
+# age = -5
+# if age < 0:
+#     # raise ExceptionType("msg")
+#     raise ValueError("Age cannot be negative")
+
+# password = "123"
+# if len(password) < 6:
+#     raise ValueError("Password is too short!")
+
+# temperature = -30
+# if temperature < -20:
+#     raise ValueError("Temperature below absolute zero is impossible")
+
+
+# class InsufficientFundsError(Exception): #defines a new exception type, This allows us to create more specific error messages tailored to our application's needs
+#     """ Raised when withdrawal exceeds balance """  
+#     pass
+   
+# def withdraw(balance, amount):
+#     if amount > balance:
+#         raise InsufficientFundsError("Not enough balance!")
+#     return balance - amount
+
+# try:
+#     withdraw(100, 150)
+# except InsufficientFundsError as e:
+#     print("❌ Error:", e)
+#     # The try block calls the withdraw function. If the exception is raised, the program flow is transferred to the except block.
+#     # except InsufficientFundsError as e: catches the exception and assigns it to the variable e.
+
+
+# class APIError(Exception):
+#     """Raised when API call fails"""
+#     pass
+
+# status_code = 500
+# if status_code != 200:
+#     raise APIError("API returned an error")
+
+
+# class NegativeAgeError(Exception):
+#     pass
+# age = -1
+# if age < 0:
+#     raise NegativeAgeError("Age cannot be negative")
+
+
+# #Exception Hierarchy Matters: Useful in production apps to avoid swallowing important error details
+# #correct way
+# try:
+#     result = 10 / 0
+# except ZeroDivisionError:
+#     print("❌ Cannot divide by zero")
+# except Exception:
+#     print("❌ Some other error occurred")
+# #wrong way
+# try:
+#     10 / 0
+# except Exception as e:           # catches everything
+#     print(f"❌ General error: {e}")
+# except ZeroDivisionError:   # ❌ never reached
+#     print("❌ Division by zero")
+   
+
+"""
+-Logging:
+    -The logging module in Python is a powerful tool for tracking events that happen when some software runs. The module is part of the standard library, so you don't need to install anything extra to use it. It provides a flexible framework for emitting log messages from Python programs
+    -The logging module provides a flexible way to track events in our code. Unlike print(), it supports different levels of importance, formatting, and destinations (console, file, server)
+   
+    -logging.basicConfig(*, filename, filemode, format, datefmt, style, level, stream, handlers, force, encoding, errors)
+        -format: to define the structure of log messages, This format string specifies how each log entry should be displayed, including various pieces of information that can help in debugging and monitoring applications; By using this format, we can create detailed and informative log entries that make it easier to diagnose issues and understand the behavior of our application  
+            -format= " -%(asctime)s, -%(levelname)s, -%(message)s, -%(name)s, -%(filename)s, -%(funcName)s, -%(lineno)d, -%(module)s, -%(pathname)s, -%(process)d, -%(processName)s, -%(thread)d, -%(threadName)s "
+            -we cannot use f-strings for the format parameter. Instead, we should use the placeholders provided by the logging module, which are replaced with the appropriate values at runtime
+           
+    -Logging Levels (in order of severity):
+        -By default, the logging level is WARNING — so debug() and info() won’t show unless you configure the level
+            | Method                    | Level    | When to Use                                                            |
+            | ------------------------- | -------- | ---------------------------------------------------------------------- |
+            | `logging.debug()`         | DEBUG    | Detailed information, useful only while developing or troubleshooting. |
+            | `logging.info()`          | INFO     | General events confirming the program is working as expected.          |
+            | `logging.warning()`       | WARNING  | An unexpected event or potential issue, but the program still runs.    |
+            | `logging.error()`         | ERROR    | A serious problem occurred, but the program continues running.         |
+            | `logging.critical()`      | CRITICAL | A very serious error — the program may not be able to continue.        |
+            | `logging.log(level, msg)` | Custom   | Generic method where you pass the log level explicitly.                |
+
+            +++ By default, the logging module in Python is set to the WARNING level, which means that only messages with a severity level of WARNING or higher (ERROR, CRITICAL) are displayed. To ensure that INFO and DEBUG messages are printed to the console, you need to configure the logging level accordingly
+                -logging.basicConfig(level=logging.DEBUG)
+           
+            -summary:
+                -DEBUG = developer info
+                -INFO = user/system info
+                -WARNING = unexpected but survivable
+                -ERROR = a feature broke
+                -CRITICAL = the app is broken
+             
+"""
+
+# import logging
+# logging.basicConfig(
+#     level=logging.INFO,
+#     format="%(asctime)s - %(levelname)s - %(message)s"
+#         # format → controls how logs look (e.g., time, level, message)
+# )
+
+
+# import logging
+# logging.basicConfig(
+#     level=logging.DEBUG,
+#     filename="app.log",
+#     filemode="a",
+#     format='[%(asctime)s]-[%(levelname)s] - %(filename)s - %(message)s'
+# )
+# try:
+#     logging.debug("1")
+#     logging.info("2")
+#     logging.warning("3")
+#     10/0
+# except ZeroDivisionError as e:
+#     logging.error(f"Division failed: {e}")
+
+
+# import logging
+# logging.basicConfig(
+#     level=logging.DEBUG,
+#     filename="app.log",
+#     filemode="a",
+#     format='[%(asctime)s] [%(levelname)s] - %(filename)s - %(message)s'
+# )
+# try:
+#     power_of = 10 ** 2
+#     msg = "we want to play with numbers!"
+#     10 / 0
+# except ZeroDivisionError as e:
+#     logging.error(f"Division failed: {e}")
+
+
+# import logging
+# logging.basicConfig(
+#     level=logging.INFO,
+#     filename="app.log",
+#     filemode="a",
+#     format="[%(asctime)s] - [%(levelname)s] -  %(message)s - %(filename)s- %(name)s "
+# )
+# try:
+#     int("abc")
+# except ValueError as e:
+#     logging.error(f"Invalid input: {e}")
+
+
+# import logging
+# logging.basicConfig(level=logging.ERROR)
+# x, y = 10, 0
+# try:
+#     result = x / y
+# except ZeroDivisionError as e:
+#     logging.error(f"Failed to divide {x} by {y}: {e}")
+
+
+"""
+-we can set only one logging level at a time using logging.basicConfig(). The level parameter determines the threshold for the logger, it will capture all messages at that level and above. For example, if we set level=logging.DEBUG, it will capture all messages with levels DEBUG, INFO, WARNING, ERROR, and CRITICAL. we cannot set multiple levels simultaneously in basicConfig().we choose the lowest level we want to capture, and it will include all higher levels. However, we can filter logs at different levels by using multiple loggers or handlers.
+    -Multiple Loggers: Create different loggers for different parts of your application and set different levels for each
+    -Handlers: Use handlers to direct logs to different destinations with different levels
+   
+-the basicConfig function allow us to specify the logging level, which determines the severity of messages that will be logged, by setting the level to logging.DEBUG, all messages of level DEBUG and above (INFO, WARNING, ERROR, CRITICAL) will be captured and displayed in the log output. Adjust the level parameter to control the verbosity of the logs according to your needs
+
+"""
+# import logging
+# logging.basicConfig(
+#     level=logging.DEBUG,
+#     format= "%(asctime)s - %(levelname)s - %(message)s - %(filename)s - %(lineno)d"
+# )
+# logging.debug("This is a debug message")
+# logging.info("This is an info message")
+# logging.warning("This is a warning message")
+# logging.error("This is an error message")
+# logging.critical("This is a critical message")
+
+
+# import logging
+# #create a logger
+# logger = logging.getLogger('my_logger')
+# logger.setLevel(logging.DEBUG) #set the lowest level to capture all messages
+# #create a console handler for ERROR level
+# console_handler = logging.StreamHandler()
+# console_handler.setLevel(logging.ERROR)
+# console_handler.setFormatter(logging.Formatter("[%(asctime)s] - %(levelname)s - %(message)s"))
+# #create a file handler for DEBUG level
+# file_handler = logging.FileHandler("debug.log")
+# file_handler.setLevel(logging.DEBUG)
+# file_handler.setFormatter(logging.Formatter("[%(asctime)s] - %(levelname)s - %(message)s"))
+# #add handlers to the logger
+# logger.addHandler(console_handler)
+# logger.addHandler(file_handler)
+# # e.g. log messages
+# logger.debug("this is a debug message")
+# logger.info("this is an info message")
+# logger.error("this is an error message")
+
+
+# import logging
+# logging.basicConfig(level=logging.DEBUG, format="[%(asctime)s]- %(levelname)s: %(message)s")
+# logging.log(logging.DEBUG, 'This is a debug message')
+# logging.log(logging.INFO, 'This is an info message')
+# logging.log(logging.WARNING, 'This is a warning message')
+# logging.log(logging.ERROR, 'This is an error message')
+# logging.log(logging.CRITICAL, 'This is a critical message')
+
+
+# import logging
+# logging.basicConfig(
+#     level=logging.DEBUG,
+#     filemode="a",
+#     filename="./app.log",
+#     format="[%(asctime)s]-[%(levelname)s]: %(message)s"
+# )
+# def user_login(user_name):
+#     logging.info(f"User {user_name} logged in.")
+# def perform_operation():
+#     try:
+#         result = 10 / 0
+#     except ZeroDivisionError:
+#         logging.error("Attempted to divide by zero.")
+#     else:
+#         logging.info("Attempted to divide by non zero.")
+#     finally:
+#         logging.info("division operation done!")
+# def shutdown():
+#     logging.critical("System is shutting down!")
+# user_login("a")
+# perform_operation()
+# shutdown()
+
+
+"""
+-Pip is a tool for installing and managing Python software packages. It stands for "Pip Installs Packages." Pip is included with Python from versions 3.4 and 2.7.9 onwards. It simplifies installing, updating, and removing Python packages.
+    -Key Benefits:
+        -Easy Installation: Quickly add new packages to your project
+        -Dependency Management: Automatically handles package dependencies
+        -Version Control: Manage different versions of packages
+        -Uninstallation: Easily remove packages you no longer need
+        -Virtual Environments: Works well with virtual environments to isolate project dependencies
+        -Requirements Files: Use requirements.txt to share and install project dependencies easily
+    -In short, pip is essential for Python developers to efficiently manage packages and ensure consistency across projects
+"""
+"""
+-pip install pyyaml
+-import yaml
+
+-YAML (YAML Ain't Markup Language) is a simple, human-readable format for storing and exchanging data, often used in configuration files
+    -yaml.dump: Converts Python objects (like lists or dictionaries) into YAML strings. Useful for saving data in a readable format
+    -yaml.safe_dump: A safer version of yaml.dump that avoids including Python-specific tags, making it more portable
+    -yaml.load: Reads YAML strings and converts them into Python objects. This is useful for loading configuration settings into your program
+    -yaml.safe_load: A safer alternative to yaml.load that prevents the execution of arbitrary code, enhancing security
+
+-Common Uses:
+    -Configuration Files: Easily readable and writable by both humans and machines
+    -Data Exchange: Simplifies sharing structured data between different systems
+    -Automation Scripts: Often used in DevOps and CI/CD pipelines for managing settings
+   
+-Why Use YAML?
+    -Readability: Clean and easy to understand
+    -Flexibility: Supports complex data structures
+    -Integration: Widely supported across different programming languages
+
+
+-yaml.dump(data) => Serialize a Python object into a YAML stream. If stream is None, return the produced string instead
+-Serialization is the process of converting a data structure or object into a format that can be easily stored or transmitted and then reconstructed later
+-In the context of YAML, serialization means converting a Python object into a YAML-formatted string, which can be saved to a file or sent over a network. Deserialization is the reverse process, where the YAML string is converted back into a Python object
+"""
+
+# import yaml
+# data = {'name': 'aa', 'age': 1, 'city': 'a b'}
+# yaml_string = yaml.dump(data)
+# print(yaml_string)
+
+
+# import yaml
+# data = {
+#     'employees': [
+#         {'name': 'aa', 'age': 1},
+#         {'name': 'bb', 'age': 2}
+#     ],
+#     'more_info': [
+#         "cc",
+#         "dd",
+#         {'name': 'ee', 'age': 3}
+#     ],
+#     'company': 'TechCorp'
+# }
+# yaml_string = yaml.dump(data, default_flow_style=False)
+# print(yaml_string)
+
+
+"""
+-YAML can represent data in two styles: block style and flow style
+    -Block Style: This is more human-readable and uses indentation to represent nested structures. It looks similar to Python dictionaries and lists
+    -Flow Style: This is more compact and uses braces {} and brackets [] to represent objects and arrays, similar to JSON
+-default_flow_style=False: This option specifies that the YAML output should use block style rather than flow style. This makes the output more readable, especially for complex or nested data structures
+"""
+
+# import yaml
+# yaml_string = """
+# name: aa
+# age: 1
+# """
+# data = yaml.load(yaml_string, Loader=yaml.FullLoader)
+# # In the yaml.load() function, the Loader parameter specifies which loader to use for parsing the YAML string, yaml.FullLoader: This loader is used to parse the YAML content safely. It constructs a full Python object hierarchy and is recommended for most use cases as it avoids some of the security risks associated with loading YAML content. Using yaml.FullLoader ensures that the YAML content is parsed correctly and safely into a Python dictionary or other appropriate data structure
+# print(data)
+
+
+# import yaml
+# yaml_string = """
+# ---
+# # key: value [mapping]
+# company: spacelift
+# # key: value is an array [sequence]
+# domain:
+#  - devops
+#  - devsecops
+# tutorial:
+#   - yaml:
+#       name: "YAML Ain't Markup Language" #string [literal]
+#       type: awesome #string [literal]
+#       born: 2001 #number [literal]
+#   - json:
+#       name: JavaScript Object Notation #string [literal]
+#       type: great #string [literal]
+#       born: 2001 #number [literal]
+#   - xml:
+#       name: Extensible Markup Language #string [literal]
+#       type: good #string [literal]
+#       born: 1996 #number [literal]
+# author: omkarbirade
+# published: true
+# """
+# data = yaml.load(yaml_string, Loader=yaml.FullLoader)
+# print(data) #{'company': 'spacelift', 'domain': ['devops', 'devsecops'], 'tutorial': [{'yaml': {'name': "YAML Ain't Markup Language", 'type': 'awesome', 'born': 2001}}, {'json': {'name': 'JavaScript Object Notation', 'type': 'great', 'born': 2001}}, {'xml': {'name': 'Extensible Markup Language', 'type': 'good', 'born': 1996}}], 'author': 'omkarbirade', 'published': True}
+
+
+# import json
+# import yaml
+# with open('sample.json', 'r',  encoding='utf-8') as json_file:
+#     json_data = json.load(json_file)
+
+# with open('test.yaml', 'w',  encoding='utf-8') as yaml_file:
+#     yaml.dump(json_data, yaml_file, default_flow_style=False)
+
+#############################################################################################
+#############################################################################################
+#############################################################################################
+"""
+-JSON (JavaScript Object Notation):
+    -Lightweight data format for exchanging information
+    -Designed to be easy for humans to read and write
+    -Easy for machines to parse and generate
+    -Widely used in APIs, web development, configuration, and data storage
+    -Language-independent, supported in almost every programming language
+
+-JSON Core Structures:
+    -Object → {} → Unordered collection of key-value pairs, Keys: always strings (inside " "), Values: string, number, boolean, null, object, array
+        {
+        "name": "aa",
+        "age": 1
+        }
+       
+    -Array → [] → Ordered list of values
+        ["ab", "cd", "ef"]
+
+-JSON Values
+    -String → "Hello" (must use double quotes, Unicode supported, escape sequences like \n, \t)
+    -Number → 10, 3.14 (no octal 077 or hex 0xFF)
+    -Boolean → true, false
+    -Null → null
+    -Object → { "key": "value" }
+    -Array → [1, 2, "text"]
+ 
+-Structures can be nested, Whitespace (spaces, newlines) is ignored, No comments allowed (❌ // or # are invalid)
+    {
+    "person": {
+        "name": "aa",
+        "hobbies": ["bb", "cc"]
+    }
+    }
+#####################################################
+-YAML (YAML Ain’t Markup Language)
+    -A human-friendly data format designed for readability
+    -Commonly used for configuration files and workflow definitions
+    -More flexible than JSON (supports anchors, multiline, complex keys)
+    -Popular in tools like Kubernetes, Docker Compose, Ansible, CI/CD pipelines
+
+-YAML Design Goals
+    -Readable → Looks natural, easy for humans
+    -Structured → Can represent complex, nested data
+    -Flexible → Accepts multiple styles (inline, block, anchors, etc.)
+
+-YAML Basic Rules
+    -Indentation matters → Use spaces only (❌ no tabs)
+    -Mappings (Objects) → Key-value pairs define mappings (key: value)
+    -Sequences (Arrays) → Lists use dashes (- item)
+    -Comments → Comments start with #
+    -Scalars → Simple values (string, int, float, bool)
+    -Multiline values use | (literal block) or > (folded block)
+        -  | → preserves line breaks  
+        -  > → folds into a single line    
+
+-YAML Core Structures:
+
+-Mapping(key-value pairs)
+    -Keys: strings (no quotes needed unless special chars/space)
+    -Values: string, number, boolean, null, mapping, or sequence
+name: a
+age: 1
+
+{
+    "name":"a",
+    "age":1
+}
+###################
+info:
+    name: a
+    age: 1
+   
+{
+    "info": {
+        "name": "a",
+        "age": 1
+    }
+}
+###################
+-Sequence(list):
+
+- apple
+- banana
+- mango
+
+[
+    "apple",
+    "banana",
+    "mango"
+]
+###################
+fruits:
+- apple
+- banana
+- mango
+ 
+{
+    "fruits": [
+        "apple",
+        "banana",
+        "mango"
+    ]
+}    
+###################  
+-Nested Data
+
+person:
+    name: a
+    address:
+        city: New York
+        zip: 10001
+
+{
+    "person": {
+        "name": "a",
+        "address": {
+            "city": "New York",
+            "zip": 10001
+        }
+    }
+}
+###################
+-YAML Values
+    -String:
+        -text (plain), "double quoted", 'single quoted', Supports Unicode, escape sequences (with double quotes)
+        plain: Hello
+        double_quoted: "Hello\nWorld"
+        single_quoted: 'Hello World'
+    -Number:
+        integer: 42
+        float: 3.14
+    -Boolean:
+        is_active: true   # works
+        is_done: FALSE    # also works (case-insensitive)
+    -Null:
+        empty1: null
+        empty2: ~
+        empty3:
+    -Sequence:
+        - 1
+        - 2
+        - text
+    -Mapping
+        key: value
+
+-YAML Multiline Strings:
+    -The difference between folded multiline strings (>) and multiline strings (|) in YAML is primarily in how they handle line breaks
+   
+    -Folded block (>) → Converts line breaks into spaces (except empty lines which remain as breaks; Newlines within the string are converted into spaces when the string is parsed, This is useful for text that should be presented as a single line, despite being written across multiple lines in the YAML file
+   
+        description: >
+        This text is wrapped
+        into a single line
+        when parsed.
+       
+        result => This text is wrapped into a single line when parsed.
+       
+    -Literal block (|) → Preserves line breaks exactly; Preserves the line breaks within the string, This is useful for text that should maintain its formatting, such as poetry or code blocks
+
+        bio: |
+        AA is a software engineer.
+        She loves coding,
+        coffee, and cats.
+       
+        result=>  AA is a software engineer.
+                  She loves coding,
+                  coffee, and cats.
+
+
+-YAML Advanced Features:
+-List of Dictionaries
+
+employees:
+- name: aaa
+  role: Developer
+- name: bb
+  role: Manager
+
+{
+    "employees": [
+        {
+            "name": "aaa",
+            "role": "Developer"
+        },
+        {
+            "name": "bb",
+            "role": "Manager"
+        }
+    ]
+}
+
+-Anchors (&) and Aliases (*) → They are used to simplify and reuse configuration data, reducing redundancy and making the files easier to maintain
+    -Anchors (&): An anchor is used to define a reusable piece of data. You assign an anchor to a node (a key-value pair or a sequence) using the & symbol followed by a name. This essentially marks the node for reuse (define a def)
+    -Aliases (*): An alias is used to reference the data defined by an anchor. You use the * symbol followed by the anchor's name to insert the anchored data at the alias's location (call a def)
+    -Merge Key (<<): The merge key (<<) is used to merge the contents of one or more maps into another map. When you use an alias with the merge key, it effectively copies the key-value pairs from the referenced map into the current map
+   
+defaults: &defaults
+    db: postgres
+    host: localhost
+dev:  
+    <<: *defaults
+    db: sqlite
+prod:  
+    <<: *defaults
+
+{
+    "defaults": {
+        "db": "postgres",
+        "host": "localhost"
+    },
+    "dev": {
+        "db": "sqlite",
+        "host": "localhost"
+    },
+    "prod": {
+        "db": "postgres",
+        "host": "localhost"
+    }
+}
+###################
+common: &common
+  timeout: 30
+  retries: 3
+
+staging:
+  <<: *common
+  url: http://staging.example.com
+
+production:
+  <<: *common
+  url: http://prod.example.com
+  timeout: 60  # Override the timeout for production
+
+{
+    "common":{
+        "timeout":"30",
+        "retries":"3"
+    },
+   
+    "staging":{
+        "timeout":"30",
+        "retries":"3",
+        "url": "http://staging.example.com"
+    },
+   
+    "production":{
+        "timeout":"30",
+        "retries":"3",
+        "url": "http://prod.example.com"
+        "timeout": "60"
+    },
+   
+}
+###################
+base: &base
+  database:
+    user: admin
+    password: secret
+
+development:
+  <<: *base
+  database:
+    name: dev_db
+
+testing:
+  <<: *base
+  database:
+    name: test_db
+    user: test_user  # Override user for testing
+
+{
+    "base": {
+        "database": {
+            "user": "admin",
+            "password": "secret"
+        }
+    },
+    "development": {
+        "database": {
+            "name": "dev_db"
+        }
+    },
+    "testing": {
+        "database": {
+            "name": "test_db",
+            "user": "test_user"
+        }
+    }
+}
+###################
+-Complex Keys (rare, but possible): the ? character is used to denote a complex key, and the : character separates the key from its value
+    -This allows for more complex data structures in YAML, although it's not commonly used due to its complexity and potential for confusion
+   
+? [ name, surname ]
+: [ aa, bb ]
+
+{
+    "name,surname": [
+        "aa",
+        "bb"
+    ]
+}
+
+
+? { x: 10, y: 20 }
+: "Coordinates"
+
+{
+    "[object Object]": "Coordinates"
+}
+
+###################
+-Multiple Documents in One File:
+---
+name: AA
+---
+name: Bob
+###################
+
+-Functions (Python)
+    -JSON function:
+        | Purpose                  | Function                                  |
+        | ------------------------ | ------------------------------------------|
+        | Parse JSON string → dict | json.loads(str)                           |
+        | Parse JSON file → dict   | json.load(file)                           |
+        | Dict → JSON string       | json.dumps(obj, indent=4)                 |
+        | Dict → JSON file         | json.dump(obj, file, indent=4)            |
+        | Pretty-print JSON        | json.dumps(obj, indent=2, sort_keys=True) |
+
+    -YAML Functions:
+        | Purpose                  | Function                   |
+        | ------------------------ | ---------------------------|
+        | Parse YAML string → dict | yaml.safe_load(str)        |
+        | Parse YAML file → dict   | yaml.safe_load(file)       |
+        | Dict → YAML string       | yaml.dump(obj)             |
+        | Dict → YAML file         | yaml.dump(obj, file)       |
+        | Load multiple docs       | yaml.safe_load_all(stream) |
+
+
+-Tips & Best Practices:
+    -Use JSON for APIs, web data, and interoperability
+    -Use YAML for human-readable configs (Docker, Ansible, Kubernetes)
+    -Always use yaml.safe_load() instead of yaml.load() → prevents security risks
+    -JSON is strict & safe by default
+    -YAML is more flexible but less safe (don’t parse untrusted YAML)
+    -Both support nested structures (dicts, lists)
+    -Use .get() in Python to avoid key errors when parsing
+    -YAML supports multiple documents (--- separator)
+    -Always use encoding="utf-8" when reading/writing files  
+
+-Final Takeaway:
+    -JSON = Stricter, universally supported, best for APIs, but verbose
+    -YAML = Shorter, human-readable, supports anchors, multiline strings, and dates → great for configs
+-Rule of Thumb:
+    -Use JSON when data needs to be exchanged between systems
+    -Use YAML when humans need to edit/read configs easily
+
+-Extra Notes:
+    -JSON: commas required, curly braces/brackets define structure
+    -YAML: indentation defines structure (spaces only, no tabs)
+
+-JSON vs YAML in Python:
+    | Feature            | JSON (json)                     | YAML (yaml)                       |
+    | ------------------ | ------------------------------  | ----------------------------------|
+    | Installation       | Built-in ✅                     | Needs pip install pyyaml ❌      |
+    | Read from string   | json.loads()                    | yaml.safe_load()                  |
+    | Read from file     | json.load()                     | yaml.safe_load()                  |
+    | Write to string    | json.dumps(obj, indent=4)       | yaml.dump(obj)                    |
+    | Write to file      | json.dump(obj, file, indent=4)  | yaml.dump(obj, file)              |
+    | Multiple documents | Not supported ❌                | Supported (yaml.safe_load_all)    |
+    | Security risk?     | Safe by default ✅              | yaml.load() ❌ (use safe_load)   |
+
+
+-Using yaml and json libraries for loading and dumping data provides:
+    -Automatic Parsing and Serialization: Converts between file formats and Python objects seamlessly
+    -Safety and Security: Especially with yaml.safe_load(), which prevents execution of arbitrary code
+    -Ease of Use: Simplifies the process of working with structured data formats
+"""
+# import json
+# import yaml
+
+# data = '{"name":"aa", "age":11}'
+# parsed = json.loads(data)
+# print(parsed)
+# print(parsed['age'])
+
+
+# person = {"name": "bb", "skills": ["Python", "SQL"]}
+# with open("test.json", 'w') as file:
+#     json.dump(person, file, indent=4)
+
+
+# data = {"z": 1, "a": 2, "m": 3}
+# print(json.dumps(data, indent=4, sort_keys=True))
+
+
+# data = """
+# name: aa
+# age: 11
+# skills:
+#   - Python
+#   - SQL
+# """
+# parsed = yaml.safe_load(data)
+# print(parsed)
+
+
+# multi_docs = """
+# ---
+# name: AA
+# age: 25
+# ---
+# name: Bob
+# age: 30
+# """
+# for doc in yaml.safe_load_all(multi_docs):
+#     print(doc)
+
+
+# import datetime
+# data = {"time": datetime.datetime.now()}
+# print(json.dumps(data, default=str))  # convert datetime → str
+
+
+# #When working with dictionaries in Python, accessing a key that doesn't exist will raise a KeyError. To avoid this, you can use the .get() method, which allows you to specify a default value if the key is not found
+# data = {"name":"aa", "age":30}
+# name = data.get("name")
+# height = data.get("height", "Not Specified")
+# print(f"Name: {name}")
+# print(f"Height: {height}")
+
+
+##Specifying encoding="utf-8" when reading or writing files ensures that the file is interpreted using the UTF-8 character encoding. This is important for handling text data that may include non-ASCII characters, ensuring compatibility and preventing encoding-related errors
+# with open("./test.txt", "w+", encoding="utf-8") as file:
+#     file.write("Hello, world! 🚀 🌍")
+#     file.seek(0)
+#     print(file.read())
+
+
+
+##yaml.safe_load_all() is a function from the PyYAML library that allows you to parse multiple YAML documents from a single string or file. This is useful when you have a YAML file containing several documents separated by the --- line
+# import yaml
+# with open("./test.yaml", "r", encoding="utf-8") as file:
+#     documents = yaml.safe_load_all(file)  
+   
+#     for doc in documents:
+#         print(doc)
+#############################################################################################
+#############################################################################################
+#############################################################################################
+
+# #Configure logging to display messages to the console
+# import yaml
+# import logging
+
+# logging.basicConfig(
+#     level=logging.DEBUG,
+#     filename="./test.log",
+#     filemode="a",
+#     format="[%(asctime)s]-[%(levelname)s]- %(message)s"
+# )
+
+# def load_config():
+#     config_file = "config.yaml"
+#     logging.debug(f"Attempting to load configuration from {config_file}")
+#     try:
+#         with open(config_file, "r", encoding="utf-8") as file:
+#             config = yaml.safe_load(file)
+           
+#     except UnicodeDecodeError as e:
+#         # %s Conversion: The %s placeholders are markers that will be replaced by the corresponding arguments provided after the format string
+#         logging.error("Configuration file %s contains invalid characters: %s. " "Please use in open function encoding='utf-8'.", config_file, e)
+#         # logging.error(f"Configuration file {config_file} contains invalid characters: {e}. " f"Please open the file using encoding='utf-8'.")
+   
+#     except FileNotFoundError:
+#         logging.error(f"Configuration file {config_file} not found.")
+   
+#     except yaml.YAMLError as e:
+#         # logging.error(f"Failed to load configuration: {e}")
+#         logging.error("Failed to parse the configuration file: %s: %s", e.__class__.__name__, e)
+       
+#     except Exception as e:
+#         # logging.exception("Failed to load configuration") #full trace
+#         #logging.error(f"Failed to load configuration: {e}") #show just msg
+#         logging.error("Failed to load configuration: %s: %s", e.__class__.__name__, e) #show error + msg
+#     else:
+#         logging.debug("Configuration loaded successfully.")
+#         return config
+#     finally:
+#         logging.info("Configuration loading process completed.")
+
+# print(load_config())
+
+
+
+##Shows DEBUG + INFO logging for tracing configuration loading
+# import logging
+# logging.basicConfig(
+#     level=logging.DEBUG,
+#     format="[%(asctime)s]-[%(levelname)s]- %(message)s"
+# )
+# def withdraw(balance, amount):
+#     logging.info(f"Attempting withdrawal: %s", amount)
+#     if amount <= 0:
+#         logging.warning("Withdrawal must be greater than zero.")
+#         return balance
+#     if amount > balance:
+#         logging.error("Insufficient funds. Balance=%s, Tried=%S", balance, amount)
+#         return balance
+#     balance -= amount
+#     logging.debug("Balance updated: %s", balance)
+#     return balance
+
+# balance = 100
+# logging.info("Starting balance: %s", balance)
+# balance = withdraw(balance, 30)     # valid
+# balance = withdraw(balance, 200)    # too much
+# balance = withdraw(balance, -10)    # invalid
+# logging.critical("System shutting down. final balance=%s", balance)

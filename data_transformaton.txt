@@ -1,0 +1,43 @@
+- data transformation -> allows raw data to be harnessed and used in data analytics and data science. This essential step enhances the quality, reliability, and accessibility of data, making it suitable for analysis, visualization, and training machine learning models.
+
+- Data transformation -> is the process of converting data structures, formats, and/or types to make it more accessible and usable
+
+- these five steps are typically used in a standard data transformation process:
+  - Data discovery:
+  - Data mapping
+  - Code generation
+  - Code execution
+  - Review
+
+- Types of data transformation -> There are four main data transformation types: 
+  - Constructive Transformations -> Constructive transformations create new data attributes or features within the dataset. They enhance existing features or generate new ones to improve the quality and effectiveness of data analysis
+  - Destructive Transformations ->  remove unnecessary or irrelevant data from the dataset. This streamlines the information, making it more focused and efficient. Destructive data transformation types include data cleaning (removing duplicates or correcting errors), dealing with missing values (imputation or deletion), and feature selection (eliminating redundant or irrelevant features). 
+  - Formatting transformations -> Formatting transformations deal with the presentation and organization of data, ensuring it adheres to a common format. These transformations include data standardization (converting data to a common format), sorting, and formatting
+  - Structural Transformations -> Structural transformations involve modifying the overall structure and organization of the dataset, making it more suitable for analysis or machine learning models. This includes reshaping data, normalizing or denormalizing databases, and integrating data from multiple sources 
+
+
+- data tranformation methods -> 
+  - Manipulation (Data Cleaning) -> Data manipulation addresses data quality issues, such as errors, inconsistencies, and inaccuracies, within a dataset
+    - how does it work -> removing duplicate records, filling in missing values, correcting typos or data entry errors, and standardizing formats
+  - Normalization -> Data normalization scales numerical features to a standard range, typically [0, 1] or [-1, 1]. This prevents features with larger scales from dominating the model and causing biased results
+    - how does it work -> Techniques include min-max scaling and z-score standardization, which transform the original feature values to a standard range or distribution, making them more suitable for analysis and modeling.
+  - Attribute Construction (Feature Engineering) -> Attribute construction creates new features or modifies existing ones to improve the performance of machine learning models.
+    - how does it work -> Feature engineering can be accomplished through various methods, such as mathematical transformations, aggregation, binning, and dimensionality reduction techniques. The goal is to create new data attributes that are more representative of the underlying patterns in the data and that help to improve the performance of the machine learning model
+  - Generalization -> Generalization reduces the complexity of data by replacing low-level attributes with high-level concepts
+    - how does it work -> Techniques include abstraction, summarization, and clustering. The goal is to reduce the complexity of the data by identifying patterns and replacing low-level attributes with high-level concepts that are easier to understand and analyze.
+  - Discretizationv -> Discretization converts continuous data or variables into discrete intervals, making them more suitable for analysis
+    - how does it work -> Techniques include equal width, equal frequency, and clustering-based discretization. The goal is to convert continuous variables into categorical variables that are easier to understand and analyze
+  - Data Aggregation -> Aggregation combines data at different levels of granularity, making it easier to analyze and understand
+    - how does it work -> Techniques include summarization, averaging, and grouping. The goal is to combine data at different levels of granularity, creating summaries or averages that are more representative of the underlying patterns in the data 
+  - Data Smoothing -> Smoothing removes noise and fluctuations from data, making it easier to analyze and interpret.
+    - Techniques include moving averages, exponential smoothing, and kernel smoothing. The goal is to reduce noise and fluctuations in the data, making it easier to analyze and interpret 
+
+- Data transformation -> used in data warehousing 
+  - ELT (Extract, load, transform) -> 
+    - Extract data from various sources (such as a CRM, web page, ERP, or SQL server)
+    - to combine the transformed data in a database where it can be processed. Post-transformation, the data is loaded into the target system. This might be an operational system or a data warehouse, a data lake or other
+    - to make it accurate and integral so that it can be combined. The cleansed data is transformed into a target format that can be fed into the target system
+  - ETL (Extract, transform, load)
+    - Extract data from various sources (such as a CRM, web page, ERP, or SQL server)
+    - to make it accurate and integral so that it can be combined. The cleansed data is transformed into a target format that can be fed into the target system
+    - to combine the transformed data in a database where it can be processed. Post-transformation, the data is loaded into the target system. This might be an operational system or a data warehouse, a data lake or other
